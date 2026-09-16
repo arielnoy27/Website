@@ -1,7 +1,17 @@
 /* ============================================================
    ARIEL NOY — Magician & Mentalist
-   style.css | DIRECTION B — Engineer's Blueprint
-   Design system: charcoal drafting table, copper accent, schematic grid
+   base.css | SHARED FOUNDATION — loaded on every device
+   Direction B — Engineer's Blueprint
+
+   This file holds everything both breakpoint experiences depend
+   on: reset, design tokens, typography, and every component's
+   default/structural rules (including their :active and
+   keyboard-focus states, which fire on touch and desktop alike).
+
+   It does NOT contain:
+     - :hover-triggered rules            → desktop.css
+     - the responsive max-width overrides → mobile.css
+   Those two files each assume this one has already loaded.
    ============================================================ */
 
 /* Fonts are loaded via <link> in the HTML <head> for performance —
@@ -15,14 +25,31 @@ html { scroll-behavior: smooth; scroll-padding-top: 84px; }
 body, h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 img { display: block; max-width: 100%; }
-a { color: inherit; text-decoration: none; }
-button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 input, select, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0ms !important; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .navbar, .navbar.is-scrolled { background: var(--stage); backdrop-filter: none; }
+    .spec-tag { background: var(--stage); }
+}
+
+@media (prefers-contrast: more) {
+    :root {
+        --line: rgba(150, 180, 210, 0.32);
+        --line-strong: rgba(150, 180, 210, 0.55);
+        --ink-muted: #A9B4C2;
+        --ink-faint: #8B96A5;
+    }
+    .btn--ghost, .social-icon, .footer-social a, .carousel-btn, .show-card, .contact-form, .about-image-wrap {
+        border-width: 1.5px;
+    }
 }
 
 /* ============================================================
@@ -39,7 +66,7 @@ input, select, textarea { font: inherit; color: inherit; }
     /* ink */
     --ink:           #ECEFF3;
     --ink-muted:     #8B96A5;
-    --ink-faint:     #5C6675;
+    --ink-faint:     #7A8697;
 
     /* copper — the one bold accent, in place of brass */
     --gold:          #C08A3E;
@@ -81,7 +108,7 @@ body {
     overflow-x: hidden;
 }
 
-h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; text-wrap: balance; }
 
 p { max-width: 62ch; }
 
@@ -106,6 +133,7 @@ p { max-width: 62ch; }
     line-height: 1.15;
     color: var(--ink);
     margin-block-end: 14px;
+    letter-spacing: -0.015em;
 }
 .section-subtitle {
     color: var(--ink-muted);
@@ -173,6 +201,9 @@ section { position: relative; padding-block: 100px; }
 
 /* ============================================================
    4. BUTTONS
+   (:hover treatments for .btn--gold / .btn--ghost / .btn--whatsapp
+   live in desktop.css — :active/press feedback fires on touch too,
+   so it stays here.)
    ============================================================ */
 .btn {
     display: inline-flex;
@@ -192,19 +223,19 @@ section { position: relative; padding-block: 100px; }
     color: var(--stage);
     box-shadow: 0 8px 24px var(--gold-glow);
 }
-.btn--gold:hover { transform: translateY(-2px); box-shadow: 0 14px 34px var(--gold-glow); }
+.btn--gold:active { transform: scale(0.97); box-shadow: 0 6px 16px var(--gold-glow); transition-duration: 0.1s; }
 
 .btn--ghost {
     border: 1px solid var(--line-strong);
     color: var(--ink);
 }
-.btn--ghost:hover { border-color: var(--gold); color: var(--gold); }
+.btn--ghost:active { border-color: var(--gold); color: var(--gold); transform: scale(0.97); transition-duration: 0.1s; }
 
 .btn--whatsapp {
     background: var(--grad-whatsapp);
     color: #fff;
 }
-.btn--whatsapp:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(37,211,102,0.35); }
+.btn--whatsapp:active { transform: scale(0.97); box-shadow: 0 6px 16px rgba(37,211,102,0.35); transition-duration: 0.1s; }
 
 .btn--block { width: 100%; justify-content: center; margin-block: 22px; }
 .btn--submit { width: 100%; justify-content: center; margin-block-start: 8px; }
@@ -212,6 +243,10 @@ section { position: relative; padding-block: 100px; }
 
 /* ============================================================
    5. NAVIGATION
+   (:hover treatments live in desktop.css. `.nav-link.active` is
+   JS-driven by scroll position on every device, so its color
+   stays here — desktop.css only adds the hover/focus-visible
+   equivalent on top.)
    ============================================================ */
 .navbar {
     position: fixed;
@@ -238,7 +273,7 @@ section { position: relative; padding-block: 100px; }
 }
 
 .nav-brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
-.nav-brand__mark { width: 30px; height: auto; flex: none; }
+.nav-brand__mark { width: 30px; height: auto; flex: none; transition: transform 0.4s var(--ease); }
 .nav-brand__word { display: flex; flex-direction: column; line-height: 1.18; min-width: 0; }
 .nav-brand__name {
     font-family: var(--font-display);
@@ -283,8 +318,9 @@ section { position: relative; padding-block: 100px; }
     background: var(--gold);
     transition: width 0.3s var(--ease);
 }
-.nav-link:hover, .nav-link.active { color: var(--ink); }
-.nav-link:hover::after, .nav-link.active::after { width: 100%; }
+.nav-link.active { color: var(--ink); }
+.nav-link.active::after { width: 100%; }
+.nav-link:active { color: var(--gold); }
 
 .nav-actions { display: flex; align-items: center; gap: 14px; }
 .btn-lang {
@@ -296,7 +332,7 @@ section { position: relative; padding-block: 100px; }
     padding: 6px 11px;
     transition: border-color 0.25s var(--ease), color 0.25s var(--ease);
 }
-.btn-lang:hover { color: var(--gold); border-color: var(--gold); }
+.btn-lang:active { color: var(--gold); border-color: var(--gold); transform: scale(0.95); transition-duration: 0.1s; }
 
 .btn-whatsapp {
     width: 38px; height: 38px;
@@ -307,7 +343,7 @@ section { position: relative; padding-block: 100px; }
     font-size: 1rem;
     transition: transform 0.25s var(--ease);
 }
-.btn-whatsapp:hover { transform: scale(1.08); }
+.btn-whatsapp:active { transform: scale(0.94); transition-duration: 0.1s; }
 
 .hamburger {
     display: none;
@@ -366,6 +402,7 @@ section { position: relative; padding-block: 100px; }
     color: var(--ink);
     margin-block-end: 22px;
     font-weight: 700;
+    letter-spacing: -0.03em;
 }
 .hero-tagline {
     font-family: var(--font-body);
@@ -417,6 +454,7 @@ section { position: relative; padding-block: 100px; }
 
 /* ============================================================
    7. EXPERIENCE
+   (.video-wrapper :hover/:focus-within lift lives in desktop.css)
    ============================================================ */
 .experience-section { background: var(--stage-raised); }
 .experience-grid {
@@ -443,6 +481,7 @@ section { position: relative; padding-block: 100px; }
     aspect-ratio: 16 / 9;
     overflow: hidden;
     border: 1px solid var(--line-strong);
+    transition: transform 0.35s var(--ease), filter 0.35s var(--ease), border-color 0.35s var(--ease);
 }
 .video-wrapper::before {
     content: "";
@@ -456,6 +495,9 @@ section { position: relative; padding-block: 100px; }
 
 /* ============================================================
    8. SHOWS
+   (.show-card :hover/:focus-within lift + spotlight reveal lives
+   in desktop.css; the spotlight ::before element itself is set
+   up here so it exists — just invisible — before any interaction.)
    ============================================================ */
 .shows-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; transition: transform 0.4s var(--ease); }
 .show-card {
@@ -464,8 +506,20 @@ section { position: relative; padding-block: 100px; }
     border: 1px solid var(--line);
     padding: 40px 30px;
     height: 100%;
+    overflow: hidden;
+    transition: transform 0.2s var(--ease), filter 0.35s var(--ease), border-color 0.35s var(--ease);
 }
-.show-card-accent { position: absolute; inset-block-start: 0; inset-inline-start: 0; width: 100%; height: 2px; background: var(--grad-gold); }
+.show-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(192, 138, 62, 0.14), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s var(--ease);
+    pointer-events: none;
+}
+.show-card-accent { position: absolute; inset-block-start: 0; inset-inline-start: 0; width: 100%; height: 2px; background: var(--grad-gold); z-index: 1; }
+.show-card-icon, .show-card-title, .show-card-body { position: relative; z-index: 1; }
 .show-card-icon {
     width: 50px; height: 50px;
     display: flex; align-items: center; justify-content: center;
@@ -484,6 +538,9 @@ section { position: relative; padding-block: 100px; }
 
 /* ============================================================
    9. GALLERY
+   (.gallery-item :hover treatments live in desktop.css;
+   :focus-visible-only image zoom stays here for keyboard users
+   on every device.)
    ============================================================ */
 .gallery-grid {
     display: grid;
@@ -499,10 +556,10 @@ section { position: relative; padding-block: 100px; }
     grid-column: span 2;
     grid-row: span 2;
 }
-.gallery-item:nth-child(1) { grid-column: span 3; grid-row: span 3; }
-.gallery-item:nth-child(6) { grid-column: span 3; grid-row: span 3; }
+.gallery-item:nth-child(1) { grid-row: span 3; }
+.gallery-item:nth-child(6) { grid-row: span 3; }
 .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease), filter 0.5s var(--ease); filter: grayscale(20%); }
-.gallery-item:hover img { transform: scale(1.06); filter: grayscale(0%); }
+.gallery-item:active img { transform: scale(1.1); filter: grayscale(0%); transition-duration: 0.15s; }
 .gallery-overlay {
     position: absolute; inset: 0;
     display: flex; align-items: center; justify-content: center;
@@ -512,10 +569,12 @@ section { position: relative; padding-block: 100px; }
     opacity: 0;
     transition: opacity 0.3s var(--ease), background 0.3s var(--ease);
 }
-.gallery-item:hover .gallery-overlay { opacity: 1; background: rgba(10,14,20,0.42); }
+.gallery-item:focus-visible img { transform: scale(1.06); filter: grayscale(0%); }
 
 /* ============================================================
    10. TESTIMONIALS
+   (.carousel-btn :hover/:focus-visible border/color accent lives
+   in desktop.css — :active press feedback stays here.)
    ============================================================ */
 .testimonials-carousel { display: flex; align-items: center; gap: 22px; }
 .carousel-track-wrapper { flex: 1; overflow: hidden; }
@@ -539,13 +598,14 @@ section { position: relative; padding-block: 100px; }
     display: flex; align-items: center; justify-content: center;
     transition: border-color 0.25s var(--ease), color 0.25s var(--ease);
 }
-.carousel-btn:hover { border-color: var(--gold); color: var(--gold); }
+.carousel-btn:active { border-color: var(--gold); color: var(--gold); transform: scale(0.9); transition-duration: 0.1s; }
 
 .carousel-indicators { display: flex; justify-content: center; gap: 10px; margin-block-start: 36px; }
 .carousel-indicators .carousel-dot { display: block; }
 
 /* ============================================================
    11. CLIENTS
+   (.client-item :hover label color lives in desktop.css)
    ============================================================ */
 .clients-section { background: var(--stage-raised); }
 .clients-grid {
@@ -570,7 +630,6 @@ section { position: relative; padding-block: 100px; }
     letter-spacing: 0.02em;
     transition: color 0.3s var(--ease);
 }
-.client-item:hover span { color: var(--gold); }
 
 /* ============================================================
    12. FAQ
@@ -594,12 +653,14 @@ section { position: relative; padding-block: 100px; }
 .faq-question i { color: var(--ink-faint); transition: transform 0.3s var(--ease), color 0.3s var(--ease); flex-shrink: 0; }
 .faq-item[open] .faq-question i { transform: rotate(180deg); color: var(--gold); }
 .faq-item[open] .faq-question { color: var(--gold-soft); }
+.faq-question:active { color: var(--gold-soft); }
 .faq-body { overflow: hidden; }
 .faq-answer { padding-block-end: 26px; }
 .faq-answer p { color: var(--ink-muted); font-size: 0.98rem; line-height: 1.8; max-width: 68ch; }
 
 /* ============================================================
    13. ABOUT
+   (.about-image-wrap :hover photo zoom lives in desktop.css)
    ============================================================ */
 .about-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 60px; align-items: start; }
 .about-image-wrap {
@@ -612,7 +673,7 @@ section { position: relative; padding-block: 100px; }
     min-height: 460px;
     overflow: hidden;
 }
-.about-photo { width: 82%; height: auto; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5)); }
+.about-photo { width: 82%; height: auto; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5)); transition: transform 0.6s var(--ease); }
 .about-image-wrap .spec-tag { position: absolute; inset-block-end: 14px; inset-inline-start: 14px; z-index: 2; }
 
 .about-tabs { display: flex; gap: 30px; border-block-end: 1px solid var(--line); margin-block-end: 30px; }
@@ -635,8 +696,9 @@ section { position: relative; padding-block: 100px; }
     transform: scaleX(0);
     transition: transform 0.3s var(--ease);
 }
-.tab-btn.active { color: var(--ink); }
-.tab-btn.active::after { transform: scaleX(1); }
+.tab-btn.active, .tab-btn:focus-visible { color: var(--ink); }
+.tab-btn.active::after, .tab-btn:focus-visible::after { transform: scaleX(1); }
+.tab-btn:active { color: var(--gold); }
 
 .tab-panel { display: none; }
 .tab-panel.active { display: block; }
@@ -644,11 +706,17 @@ section { position: relative; padding-block: 100px; }
 
 .stats-row { display: flex; gap: 44px; margin-block-start: 40px; padding-block-start: 34px; border-block-start: 1px solid var(--line); }
 .stat-box { display: flex; flex-direction: column; gap: 6px; }
-.stat-number { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 2.1rem; font-weight: 500; color: var(--gold-soft); }
+.stat-number { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 2.1rem; font-weight: 500; color: var(--gold-soft); display: inline-block; }
+.stat-number.stat-pop { animation: statPop 0.45s var(--ease); }
 .stat-label { font-size: 0.82rem; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.06em; }
 
 /* ============================================================
    14. CONTACT
+   (.contact-item a :hover, .social-icon :hover, and the
+   .contact-form :hover/:focus-within spotlight reveal live in
+   desktop.css. The standalone :focus-within border-color below
+   has no :hover paired with it, so it stays here for every
+   device — tapping into a field gives the same subtle cue.)
    ============================================================ */
 .contact-section { background: var(--stage-raised); }
 .contact-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 60px; }
@@ -664,7 +732,6 @@ section { position: relative; padding-block: 100px; }
 .contact-item strong { display: block; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-faint); margin-block-end: 3px; }
 .contact-item a, .contact-item span { color: var(--ink); font-size: 1rem; }
 .contact-item a { direction: ltr; unicode-bidi: isolate; }
-.contact-item a:hover { color: var(--gold); }
 
 .contact-social-label { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-faint); margin-block-end: 14px; }
 .social-row { display: flex; gap: 12px; }
@@ -674,11 +741,22 @@ section { position: relative; padding-block: 100px; }
     border: 1px solid var(--line-strong);
     border-radius: 4px;
     color: var(--ink-muted);
-    transition: border-color 0.25s var(--ease), color 0.25s var(--ease);
+    transition: border-color 0.25s var(--ease), color 0.25s var(--ease), transform 0.15s var(--ease);
 }
-.social-icon:hover { border-color: var(--gold); color: var(--gold); }
+.social-icon:active { border-color: var(--gold); color: var(--gold); transform: scale(0.92); transition-duration: 0.1s; }
 
-.contact-form { background: var(--stage-card); border: 1px solid var(--line); padding: 40px; }
+.contact-form { position: relative; overflow: hidden; background: var(--stage-card); border: 1px solid var(--line); padding: 40px; transition: border-color 0.35s var(--ease); }
+.contact-form::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(192, 138, 62, 0.09), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s var(--ease);
+    pointer-events: none;
+}
+.contact-form:focus-within { border-color: var(--line-strong); }
+.contact-form > * { position: relative; z-index: 1; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
 .form-group { margin-block-end: 22px; }
 .form-group--full { grid-column: 1 / -1; }
@@ -710,10 +788,12 @@ section { position: relative; padding-block: 100px; }
 
 /* ============================================================
    15. FOOTER
+   (.footer-brand :hover mark rotate and .footer-social a :hover
+   live in desktop.css)
    ============================================================ */
 .site-footer { padding-block: 56px; border-block-start: 1px solid var(--line); text-align: center; }
 .footer-brand { display: inline-flex; align-items: center; gap: 11px; margin-block-end: 6px; }
-.footer-brand__mark { width: 30px; height: auto; }
+.footer-brand__mark { width: 30px; height: auto; transition: transform 0.4s var(--ease); }
 .footer-brand__word { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.18; }
 .footer-brand__name { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; color: var(--ink); }
 .footer-brand__tag { font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.13em; text-transform: uppercase; color: var(--gold-soft); }
@@ -725,9 +805,9 @@ section { position: relative; padding-block: 100px; }
     border: 1px solid var(--line-strong);
     border-radius: 4px;
     color: var(--ink-muted);
-    transition: border-color 0.25s var(--ease), color 0.25s var(--ease);
+    transition: border-color 0.25s var(--ease), color 0.25s var(--ease), transform 0.15s var(--ease);
 }
-.footer-social a:hover { border-color: var(--gold); color: var(--gold); }
+.footer-social a:active { border-color: var(--gold); color: var(--gold); transform: scale(0.92); transition-duration: 0.1s; }
 .footer-copy { font-family: var(--font-mono); font-size: 0.76rem; color: var(--ink-faint); }
 
 /* ============================================================
@@ -739,67 +819,120 @@ section { position: relative; padding-block: 100px; }
 .no-js [data-reveal], body:not(.js-loaded) [data-reveal] { opacity: 1; }
 
 /* ============================================================
-   17. RESPONSIVE
+   17. MICRO-INTERACTIONS, DEPTH & AMBIENT MOTION — shared parts
+   (the .btn--gold shine SWEEP trigger on :hover lives in
+   desktop.css; its ::before setup below is universal so the
+   element exists, at rest, on every device.)
    ============================================================ */
-@media (max-width: 1100px) {
-    .hero-inner { grid-template-columns: 1fr; text-align: center; }
-    .hero-eyebrow { justify-content: center; }
-    .hero-actions { justify-content: center; }
-    .hero-tagline { margin-inline: auto; }
-    .hero-visual { order: -1; margin-block-end: 20px; }
-    .hero-visual__frame { width: min(100%, 300px); }
 
-    .experience-grid { grid-template-columns: 1fr; }
-    .about-grid { grid-template-columns: 1fr; }
-    .about-image-wrap { min-height: 360px; }
-    .contact-grid { grid-template-columns: 1fr; }
-
-    .gallery-grid { grid-template-columns: repeat(4, 1fr); }
-    .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
-    .gallery-item:nth-child(6) { grid-column: span 2; grid-row: span 2; }
+/* ---- scroll progress bar (injected by common.js) ---- */
+.scroll-progress {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline: 0;
+    height: 3px;
+    z-index: 1200;
+    background: var(--grad-gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    will-change: transform;
+    pointer-events: none;
 }
 
-@media (max-width: 768px) {
-    section { padding-block: 72px; }
-    .nav-menu {
-        position: fixed;
-        inset-block-start: var(--nav-height);
-        inset-inline: 0;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 4px;
-        background: var(--stage);
-        border-block-end: 1px solid var(--line);
-        padding: 20px 24px 28px;
-        transform: translateY(-8px);
-        opacity: 0;
-        visibility: hidden;
-        transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), visibility 0.25s;
+/* ---- hero entrance (runs once on load, CSS-only) ---- */
+@media (prefers-reduced-motion: no-preference) {
+    .hero-eyebrow, .hero-title, .hero-tagline, .hero-actions, .hero-visual {
+        animation: heroRise 0.85s var(--ease) both;
     }
-    .nav-menu.is-open { opacity: 1; visibility: visible; transform: translateY(0); }
-    .nav-link { width: 100%; padding-block: 12px; }
-    .hamburger { display: flex; }
+    .hero-eyebrow { animation-delay: 0.05s; }
+    .hero-title   { animation-delay: 0.16s; }
+    .hero-tagline { animation-delay: 0.32s; }
+    .hero-actions { animation-delay: 0.44s; }
+    .hero-visual  { animation-delay: 0.22s; }
 
-    .shows-grid { display: flex; }
-    .shows-grid .show-card { flex: 0 0 100%; width: 100%; }
-    .carousel-dots { display: flex; }
-
-    .testimonial-card { flex: 0 0 100%; }
-
-    .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 160px; }
-    .gallery-item:nth-child(1), .gallery-item:nth-child(6) { grid-column: span 2; grid-row: span 2; }
-
-    .clients-grid .client-item { flex: 1 1 45%; }
-
-    .form-row { grid-template-columns: 1fr; }
-    .stats-row { flex-wrap: wrap; gap: 30px; }
-
-    .hero-visual .spec-tag { font-size: 0.6rem; }
+    /* ---- hero ambient decoration ---- */
+    .hero-visual__ring { animation: ringSpin 60s linear infinite; }
+    .hero-visual__halo { animation: haloPulse 6s var(--ease) infinite; }
 }
 
-@media (max-width: 480px) {
-    .container { padding-inline: 18px; }
-    .hero { padding-block-start: calc(var(--nav-height) + 40px); }
-    .hero-title { font-size: clamp(2.5rem, 15vw, 3.2rem); }
-    .contact-form { padding: 26px 20px; }
+@keyframes heroRise {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes ringSpin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+@keyframes haloPulse {
+    0%, 100% { opacity: 0.75; transform: scale(1); }
+    50%      { opacity: 1;    transform: scale(1.06); }
+}
+@keyframes statPop {
+    0%   { transform: scale(1); }
+    45%  { transform: scale(1.14); color: var(--gold); }
+    100% { transform: scale(1); }
+}
+
+/* ---- primary CTA shine sweep (element setup only —
+   the :hover trigger that slides it across lives in desktop.css) ---- */
+.btn--gold {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+.btn--gold::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.4) 50%, transparent 70%);
+    transform: translateX(-130%);
+    transition: transform 0.7s var(--ease);
+    mix-blend-mode: overlay;
+    pointer-events: none;
+}
+
+/* ---- staggered reveal for grid / list children ----
+   The section-level [data-reveal] fade (section 16) still owns
+   the container; here the container is kept at full opacity and
+   its cards/rows fade in individually with a short, capped delay
+   driven by --stagger-index (set in common.js). Runs on every
+   device — it's an IntersectionObserver reveal, not a hover
+   effect. ---- */
+.js-loaded .shows-grid[data-reveal],
+.js-loaded .gallery-grid[data-reveal],
+.js-loaded .clients-grid[data-reveal],
+.js-loaded .faq-list[data-reveal],
+.js-loaded .testimonials-carousel[data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+}
+.js-loaded .shows-grid[data-reveal] .show-card,
+.js-loaded .gallery-grid[data-reveal] .gallery-item,
+.js-loaded .clients-grid[data-reveal] .client-item,
+.js-loaded .faq-list[data-reveal] .faq-item,
+.js-loaded .testimonials-carousel[data-reveal] .testimonial-card {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+    transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+    transition-delay: min(calc(var(--stagger-index, 0) * 70ms), 420ms);
+}
+.js-loaded .shows-grid[data-reveal].is-visible .show-card,
+.js-loaded .gallery-grid[data-reveal].is-visible .gallery-item,
+.js-loaded .clients-grid[data-reveal].is-visible .client-item,
+.js-loaded .faq-list[data-reveal].is-visible .faq-item,
+.js-loaded .testimonials-carousel[data-reveal].is-visible .testimonial-card {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .js-loaded .shows-grid[data-reveal] .show-card,
+    .js-loaded .gallery-grid[data-reveal] .gallery-item,
+    .js-loaded .clients-grid[data-reveal] .client-item,
+    .js-loaded .faq-list[data-reveal] .faq-item,
+    .js-loaded .testimonials-carousel[data-reveal] .testimonial-card {
+        opacity: 1;
+        transform: none;
+    }
 }

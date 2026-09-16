@@ -8,7 +8,20 @@
     <meta name="author" content="Ariel Noy">
     <title>Ariel Noy | Magician &amp; Mentalist</title>
     <link rel="icon" type="image/png" href="logo-mark.png">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="base.css">
+    <script>
+        /* Fetch exactly one of desktop.css / mobile.css — never both —
+           using the same 1101px boundary as common.js's device-script
+           loader. Runs synchronously while <head> is still parsing, so
+           it blocks first paint the same way a static <link> would:
+           no flash of unstyled content. */
+        (function () {
+            var link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = window.matchMedia('(min-width: 1101px)').matches ? 'desktop.css' : 'mobile.css';
+            document.head.appendChild(link);
+        })();
+    </script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -610,6 +623,6 @@
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="common.js"></script>
 </body>
 </html>

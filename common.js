@@ -1,8 +1,33 @@
 /**
  * ============================================================
  *  ARIEL NOY — Magician & Mentalist
- *  script.js  |  shared by index.html (EN) and hebrew.html (HE)
+ *  common.js  |  shared by desktop and mobile, and by
+ *  index.html (EN) and hebrew.html (HE)
  * ============================================================
+ *
+ *  Everything in this file runs on every device. Device-specific
+ *  behaviour lives in two sibling files that this file loads
+ *  conditionally, right after DOMContentLoaded runs:
+ *
+ *    desktop.js  →  fetched only on viewports ≥ 1101px
+ *                   (card tilt + cursor spotlight — needs a
+ *                   fine pointer, so it's meaningless on touch)
+ *    mobile.js   →  fetched only on viewports ≤ 1100px
+ *                   (the swipeable shows carousel)
+ *
+ *  Only one of those two files is ever requested — see
+ *  loadDeviceScript() at the bottom of this file.
+ *
+ *  initTestimonialsCarousel() below is deliberately NOT split
+ *  even though it adapts its behaviour by viewport width
+ *  (cardsPerView() checks window.innerWidth, and the whole
+ *  carousel also handles touch swipes). It already lives at the
+ *  same live-resize boundary as the CSS split (it recomputes on
+ *  window 'resize', not just at load), so pulling it apart into
+ *  device-only and mobile-only halves would mean two files
+ *  sharing one autoplay timer / drag-state closure — a source of
+ *  duplicate-state bugs, not a real separation of concerns. It
+ *  stays here as a single, genuinely shared, adaptive component.
  *
  *  Table of Contents
  *  -----------------
@@ -13,13 +38,15 @@
  *  5.  FAQ Accordion  (JS fallback — <details> handles natively)
  *  6.  Stats Counter
  *  7.  Scroll-reveal Animations
- *  8.  Shows Carousel  (mobile)
- *  9.  Testimonials Carousel
- * 10.  Gallery Lightbox
- * 11.  Contact Form
- * 12.  Scroll-to-Top Button
- * 13.  Accessibility Helpers
- * 14.  Bootstrap (DOMContentLoaded)
+ *  8.  Testimonials Carousel
+ *  9.  Gallery Lightbox
+ * 10.  Contact Form
+ * 11.  Scroll-to-Top Button
+ * 12.  Accessibility Helpers
+ * 13.  Scroll Progress Bar
+ * 14.  Staggered Reveal (grid/list children)
+ * 15.  Device Script Loader (desktop.js / mobile.js)
+ * 16.  Bootstrap (DOMContentLoaded)
  *
  * ============================================================ */
 
@@ -65,7 +92,7 @@ function debounce(fn, wait) {
 
 /**
  * Inject a <style> block into <head> once, identified by `id`.
- * Colors reference the CSS custom properties defined in style.css,
+ * Colors reference the CSS custom properties defined in base.css,
  * so injected UI (lightbox, toasts, scroll-top button) always
  * matches the page's palette from one source of truth.
  */
@@ -221,14 +248,108 @@ function initFAQ() {
     const detailsItems = $$('.faq-item');
     if (!detailsItems.length) return;
 
+    const supportsAnimate = typeof detailsItems[0].animate === 'function';
+    if (!supportsAnimate) {
+        detailsItems.forEach((details) => {
+            details.addEventListener('toggle', () => {
+                if (details.open) {
+                    detailsItems.forEach((other) => {
+                        if (other !== details) other.open = false;
+                    });
+                }
+            });
+        });
+        return;
+    }
+
+    const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     detailsItems.forEach((details) => {
-        details.addEventListener('toggle', () => {
-            if (details.open) {
-                detailsItems.forEach((other) => {
-                    if (other !== details) other.open = false;
-                });
+        const summary = details.querySelector('.faq-question');
+        const body    = details.querySelector('.faq-body');
+        if (!summary || !body) return;
+
+        let animation   = null;
+        let isClosing   = false;
+        let isExpanding = false;
+
+        summary.addEventListener('click', (e) => {
+            e.preventDefault();
+
+            if (reduceMotion()) {
+                if (!details.open) {
+                    detailsItems.forEach((other) => { if (other !== details) other.open = false; });
+                }
+                details.open = !details.open;
+                return;
+            }
+
+            if (isClosing || !details.open) {
+                openItem();
+            } else if (isExpanding || details.open) {
+                closeItem();
             }
         });
+
+        function openItem() {
+            detailsItems.forEach((other) => {
+                if (other !== details && other.open) collapse(other);
+            });
+
+            details.style.overflow = 'hidden';
+            details.open = true;
+
+            requestAnimationFrame(() => {
+                const startHeight = `${summary.offsetHeight}px`;
+                const endHeight   = `${summary.offsetHeight + body.scrollHeight}px`;
+                runAnimation(startHeight, endHeight, true);
+            });
+        }
+
+        function closeItem() {
+            details.style.overflow = 'hidden';
+            const startHeight = `${details.offsetHeight}px`;
+            const endHeight   = `${summary.offsetHeight}px`;
+            runAnimation(startHeight, endHeight, false);
+        }
+
+        function collapse(other) {
+            const otherSummary = other.querySelector('.faq-question');
+            const otherBody    = other.querySelector('.faq-body');
+            if (!otherSummary || !otherBody) { other.open = false; return; }
+
+            other.style.overflow = 'hidden';
+            const startHeight = `${other.offsetHeight}px`;
+            const endHeight   = `${otherSummary.offsetHeight}px`;
+            const anim = other.animate(
+                { height: [startHeight, endHeight] },
+                { duration: 250, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+            );
+            anim.onfinish = () => { other.open = false; other.style.overflow = ''; };
+        }
+
+        function runAnimation(startHeight, endHeight, opening) {
+            if (animation) animation.cancel();
+
+            animation = details.animate(
+                { height: [startHeight, endHeight] },
+                { duration: 300, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+            );
+            isExpanding = opening;
+            isClosing   = !opening;
+
+            animation.onfinish = () => {
+                details.open = opening;
+                details.style.overflow = '';
+                animation = null;
+                isExpanding = false;
+                isClosing   = false;
+            };
+            animation.oncancel = () => {
+                isExpanding = false;
+                isClosing   = false;
+            };
+        }
     });
 }
 
@@ -260,15 +381,22 @@ function initStatsCounter() {
             const target  = parseInt(raw.replace(/\D/g, ''), 10);
             if (isNaN(target)) return;
 
-            const steps   = 80;
-            const delay   = CONFIG.statsCountDuration / steps;
-            let   current = 0;
+            const duration = CONFIG.statsCountDuration;
+            const start    = performance.now();
 
-            const tick = setInterval(() => {
-                current = Math.min(current + Math.ceil(target / steps), target);
+            function tick(now) {
+                const elapsed  = now - start;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased    = 1 - Math.pow(1 - progress, 3); // ease-out cubic
+                const current  = Math.round(target * eased);
                 el.textContent = current + (hasPlus ? '+' : '');
-                if (current >= target) clearInterval(tick);
-            }, delay);
+                if (progress < 1) {
+                    requestAnimationFrame(tick);
+                } else {
+                    el.classList.add('stat-pop');
+                }
+            }
+            requestAnimationFrame(tick);
         });
     }
 }
@@ -277,7 +405,7 @@ function initStatsCounter() {
 /* ============================================================
    7.  SCROLL-REVEAL ANIMATIONS
    ============================================================
-   Targets every [data-reveal] wrapper; style.css owns the actual
+   Targets every [data-reveal] wrapper; base.css owns the actual
    opacity/transform values via .js-loaded [data-reveal] and
    [data-reveal].is-visible, so this only toggles the class.
    ============================================================ */
@@ -302,59 +430,10 @@ function initScrollReveal() {
 
 
 /* ============================================================
-   8.  SHOWS CAROUSEL  (mobile only)
-   ============================================================ */
-
-function initShowsCarousel() {
-    const grid  = $('.shows-grid');
-    const dots  = $$('.carousel-dot', $('#showsDots'));
-    const cards = $$('.show-card');
-
-    if (!grid || !cards.length) return;
-
-    let active  = false;
-    let current = 0;
-
-    function activate() {
-        if (active) return;
-        active = true;
-        current = 0;
-        goTo(0);
-    }
-
-    function deactivate() {
-        if (!active) return;
-        active = false;
-        grid.style.transform = '';
-    }
-
-    function goTo(index) {
-        current = Math.max(0, Math.min(index, cards.length - 1));
-        grid.style.transform = `translateX(-${current * 100}%)`;
-        dots.forEach((dot, i) => dot.classList.toggle('active', i === current));
-    }
-
-    dots.forEach((dot, i) => dot.addEventListener('click', () => goTo(i)));
-
-    let startX = 0;
-    grid.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
-    grid.addEventListener('touchend', (e) => {
-        if (!active) return;
-        const diff = startX - e.changedTouches[0].clientX;
-        if (Math.abs(diff) > CONFIG.swipeThreshold) {
-            goTo(diff > 0 ? current + 1 : current - 1);
-        }
-    }, { passive: true });
-
-    const mq = window.matchMedia('(max-width: 768px)');
-    const handleMQ = (e) => e.matches ? activate() : deactivate();
-    mq.addEventListener('change', handleMQ);
-    handleMQ(mq);
-}
-
-
-/* ============================================================
-   9.  TESTIMONIALS CAROUSEL
+   8.  TESTIMONIALS CAROUSEL
+   ============================================================
+   Genuinely shared/adaptive — see the file header for why this
+   isn't split into desktop/mobile halves.
    ============================================================ */
 
 function initTestimonialsCarousel() {
@@ -423,10 +502,35 @@ function initTestimonialsCarousel() {
     });
 
     let swipeStartX = 0;
-    carousel?.addEventListener('touchstart', (e) => { swipeStartX = e.touches[0].clientX; }, { passive: true });
-    carousel?.addEventListener('touchend', (e) => {
-        const diff = swipeStartX - e.changedTouches[0].clientX;
-        if (Math.abs(diff) > CONFIG.swipeThreshold) diff > 0 ? next() : prev();
+    let swipeDelta   = 0;
+    let swiping      = false;
+
+    carousel?.addEventListener('touchstart', (e) => {
+        swipeStartX = e.touches[0].clientX;
+        swiping = true;
+        stopAutoplay();
+        track.style.transition = 'none';
+    }, { passive: true });
+
+    carousel?.addEventListener('touchmove', (e) => {
+        if (!swiping) return;
+        swipeDelta = e.touches[0].clientX - swipeStartX;
+        const percent = (swipeDelta / track.offsetWidth) * 100;
+        track.style.transform = `translateX(calc(-${current * 100}% + ${percent}%))`;
+    }, { passive: true });
+
+    carousel?.addEventListener('touchend', () => {
+        if (!swiping) return;
+        swiping = false;
+        track.style.transition = '';
+        const diff = -swipeDelta;
+        if (Math.abs(diff) > CONFIG.swipeThreshold) {
+            diff > 0 ? next() : prev();
+        } else {
+            goToGroup(current);
+        }
+        swipeDelta = 0;
+        startAutoplay();
     }, { passive: true });
 
     window.addEventListener('resize', debounce(() => {
@@ -441,7 +545,7 @@ function initTestimonialsCarousel() {
 
 
 /* ============================================================
-   10.  GALLERY LIGHTBOX
+   9.  GALLERY LIGHTBOX
    ============================================================ */
 
 function initGalleryLightbox() {
@@ -486,6 +590,7 @@ function initGalleryLightbox() {
         @keyframes lbFadeIn  { from { opacity: 0; } to { opacity: 1; } }
         @keyframes lbFadeOut { from { opacity: 1; } to { opacity: 0; } }
         @keyframes lbZoomIn  { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: scale(1); } }
+        @keyframes lbZoomOut { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(0.85); } }
     `);
 
     const galleryItems = $$('.gallery-item');
@@ -528,6 +633,7 @@ function initGalleryLightbox() {
 
         function close() {
             overlay.style.animation = 'lbFadeOut 0.25s ease forwards';
+            img.style.animation = 'lbZoomOut 0.25s ease forwards';
             overlay.addEventListener('animationend', () => {
                 overlay.remove();
                 document.body.style.overflow = '';
@@ -542,7 +648,7 @@ function initGalleryLightbox() {
 
 
 /* ============================================================
-   11.  CONTACT FORM
+   10.  CONTACT FORM
    ============================================================ */
 
 function initContactForm() {
@@ -627,7 +733,7 @@ function showNotification(message, type = 'success') {
 
 
 /* ============================================================
-   12.  SCROLL-TO-TOP BUTTON
+   11.  SCROLL-TO-TOP BUTTON
    ============================================================ */
 
 function initScrollTopButton() {
@@ -680,7 +786,7 @@ function initScrollTopButton() {
 
 
 /* ============================================================
-   13.  ACCESSIBILITY HELPERS
+   12.  ACCESSIBILITY HELPERS
    ============================================================ */
 
 function initAccessibility() {
@@ -692,7 +798,90 @@ function initAccessibility() {
 
 
 /* ============================================================
-   14.  BOOTSTRAP  (DOMContentLoaded)
+   13.  SCROLL PROGRESS BAR
+   ============================================================ */
+
+function initScrollProgress() {
+    const bar = document.createElement('div');
+    bar.className = 'scroll-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bar);
+
+    let ticking = false;
+
+    function update() {
+        const scrollTop = window.scrollY;
+        const docHeight  = document.documentElement.scrollHeight - window.innerHeight;
+        const progress   = docHeight > 0 ? Math.min(scrollTop / docHeight, 1) : 0;
+        bar.style.transform = `scaleX(${progress})`;
+        ticking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(update);
+    }, { passive: true });
+
+    update();
+}
+
+
+/* ============================================================
+   14.  STAGGERED REVEAL  (grid / list children)
+   ============================================================
+   The section-level [data-reveal] fade is handled by
+   initScrollReveal(); this only stamps a per-child
+   --stagger-index custom property so base.css can cascade
+   each card/row in with a short delay instead of the whole
+   group popping in at once.
+   ============================================================ */
+
+function initStaggerReveal() {
+    const groups = [
+        { container: '.shows-grid[data-reveal]',           item: '.show-card' },
+        { container: '.gallery-grid[data-reveal]',          item: '.gallery-item' },
+        { container: '.clients-grid[data-reveal]',          item: '.client-item' },
+        { container: '.faq-list[data-reveal]',              item: '.faq-item' },
+        { container: '.testimonials-carousel[data-reveal]', item: '.testimonial-card' },
+    ];
+
+    groups.forEach(({ container, item }) => {
+        $$(container).forEach((group) => {
+            $$(item, group).forEach((el, i) => {
+                el.style.setProperty('--stagger-index', i);
+            });
+        });
+    });
+}
+
+
+/* ============================================================
+   15.  DEVICE SCRIPT LOADER  (desktop.js / mobile.js)
+   ============================================================
+   Fetches exactly one of the two device-specific files, based on
+   the same 1101px boundary the CSS split uses, and runs its init
+   function once it has loaded. Nothing else in this file depends
+   on desktop.js/mobile.js, so this is the only coupling point.
+   ============================================================ */
+
+function loadDeviceScript() {
+    const isDesktop = window.matchMedia('(min-width: 1101px)').matches;
+    const script = document.createElement('script');
+    script.src = isDesktop ? 'desktop.js' : 'mobile.js';
+    script.onload = () => {
+        if (isDesktop && typeof initCardInteractions === 'function') {
+            initCardInteractions();
+        } else if (!isDesktop && typeof initShowsCarousel === 'function') {
+            initShowsCarousel();
+        }
+    };
+    document.body.appendChild(script);
+}
+
+
+/* ============================================================
+   16.  BOOTSTRAP  (DOMContentLoaded)
    ============================================================ */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -704,11 +893,13 @@ document.addEventListener('DOMContentLoaded', () => {
     initFAQ();
     initStatsCounter();
     initScrollReveal();
-    initShowsCarousel();
+    initStaggerReveal();
     initTestimonialsCarousel();
     initGalleryLightbox();
     initContactForm();
     initScrollTopButton();
+    initScrollProgress();
+    loadDeviceScript();
 
     document.body.classList.add('js-loaded');
 

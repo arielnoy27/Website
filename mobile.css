@@ -1,0 +1,82 @@
+/* ============================================================
+   ARIEL NOY — Magician & Mentalist
+   mobile.css | MOBILE-ONLY — touch-first screens, compact rhythm.
+   Loaded only when the viewport is 1100px or narrower
+   (see the <link media="(max-width: 1100px)"> in the HTML head).
+
+   These are the same three width tiers the site always used
+   (1100 / 768 / 480), kept together and unchanged in one file
+   because they cascade on top of each other: a phone at 400px
+   still needs the 1100px tier's rules, not just the 480px ones.
+   Splitting them apart by tier would force this file to repeat
+   itself; keeping the whole stack here means base.css is the
+   only file mobile.css depends on, and desktop.css never enters
+   the picture at all on a touch/narrow device.
+
+   Editing this file can never change desktop.css's hover
+   treatments or common.js/desktop.js's behaviour — it only
+   overrides layout on top of the shared foundation.
+   ============================================================ */
+
+@media (max-width: 1100px) {
+    .hero-inner { grid-template-columns: 1fr; text-align: center; }
+    .hero-eyebrow { justify-content: center; }
+    .hero-actions { justify-content: center; }
+    .hero-tagline { margin-inline: auto; }
+    .hero-visual { order: -1; margin-block-end: 20px; }
+    .hero-visual__frame { width: min(100%, 300px); }
+
+    .experience-grid { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-image-wrap { min-height: 360px; }
+    .contact-grid { grid-template-columns: 1fr; }
+
+    .gallery-grid { grid-template-columns: repeat(4, 1fr); }
+    .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+    .gallery-item:nth-child(6) { grid-column: span 2; grid-row: span 2; }
+}
+
+@media (max-width: 768px) {
+    section { padding-block: 72px; }
+    .nav-menu {
+        position: fixed;
+        inset-block-start: var(--nav-height);
+        inset-inline: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        background: var(--stage);
+        border-block-end: 1px solid var(--line);
+        padding: 20px 24px 28px;
+        transform: translateY(-8px);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), visibility 0.25s;
+    }
+    .nav-menu.is-open { opacity: 1; visibility: visible; transform: translateY(0); }
+    .nav-link { width: 100%; padding-block: 12px; }
+    .hamburger { display: flex; }
+
+    .shows-grid { display: flex; }
+    .shows-grid .show-card { flex: 0 0 100%; width: 100%; }
+    .carousel-dots { display: flex; }
+
+    .testimonial-card { flex: 0 0 100%; }
+
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 160px; }
+    .gallery-item:nth-child(1), .gallery-item:nth-child(6) { grid-column: span 2; grid-row: span 2; }
+
+    .clients-grid .client-item { flex: 1 1 45%; }
+
+    .form-row { grid-template-columns: 1fr; }
+    .stats-row { flex-wrap: wrap; gap: 30px; }
+
+    .hero-visual .spec-tag { font-size: 0.6rem; }
+}
+
+@media (max-width: 480px) {
+    .container { padding-inline: 18px; }
+    .hero { padding-block-start: calc(var(--nav-height) + 40px); }
+    .hero-title { font-size: clamp(2.5rem, 15vw, 3.2rem); }
+    .contact-form { padding: 26px 20px; }
+}
