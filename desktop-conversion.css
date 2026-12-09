@@ -1,0 +1,284 @@
+/* ============================================================
+   desktop-conversion.css | desktop-only conversion additions
+   Loaded after conversion.css. Mobile (<=1100px) is untouched
+   except where noted.
+   ============================================================ */
+
+/* ---------- Hero: bigger portrait, tighter text column (desktop only) ---------- */
+@media (min-width: 1101px) {
+    .hero-inner {
+        grid-template-columns: 0.92fr 1.08fr;
+        gap: 48px;
+    }
+
+    .hero-tagline {
+        max-width: 30ch;
+        margin-block-end: 36px;
+    }
+
+    .hero .hero-visual__frame {
+        width: auto;
+        max-width: 100%;
+    }
+
+    .hero .hero-visual__photo {
+        width: auto;
+        height: min(84vh, 800px);
+        max-width: 100%;
+        margin-inline: auto;
+        object-fit: contain;
+        object-position: bottom center;
+    }
+
+    /* Hero fits a normal laptop screen: smaller title, shorter portrait,
+       and the section no longer forces a full viewport height. */
+    .hero {
+        min-height: auto;
+        padding-top: 118px; /* clears the fixed navbar */
+        padding-bottom: 80px;
+    }
+
+    .hero .hero-inner {
+        grid-template-columns: 1.1fr 0.9fr;
+        align-items: center;
+    }
+
+    /* Same text-block height in EN and HE, so the two heroes line up */
+    .hero .hero-content {
+        min-height: 620px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .hero .hero-title {
+        font-size: clamp(2.4rem, 3.6vw, 3.6rem);
+        line-height: 1.1;
+    }
+
+    .hero .hero-tagline {
+        max-width: 36ch;
+    }
+
+    /* Eyebrow line: larger so the name reads clearly */
+    .hero .hero-eyebrow {
+        font-size: 1.05rem;
+        letter-spacing: 0.14em;
+    }
+
+    .hero .hero-actions {
+        flex-wrap: wrap;
+    }
+
+    .hero .hero-actions .btn {
+        white-space: nowrap;
+    }
+
+    /* Bigger portrait: the photo is the main visual of the hero */
+    .hero .hero-visual__photo {
+        height: min(82vh, 800px);
+    }
+
+    .hero .hero-visual__halo {
+        inset: 4% 2%;
+    }
+
+    .hero .hero-visual__ring {
+        width: 72%;
+    }
+}
+
+.hero-proof {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 28px;
+    margin-top: 30px;
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    color: var(--ink-muted);
+}
+
+.hero-proof li {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+}
+
+.hero-proof strong {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--gold-soft);
+}
+
+/* ---------- Desktop nav CTA (hidden on phones; the mobile bar covers them) ---------- */
+.nav-cta {
+    display: none;
+}
+
+@media (min-width: 1101px) {
+    .nav-cta {
+        display: inline-flex;
+        align-items: center;
+        padding: 10px 18px;
+        font-size: 0.9rem;
+        margin-inline-end: 8px;
+        white-space: nowrap;
+    }
+}
+
+/* ---------- Show-card CTAs (pre-select the form's event type) ---------- */
+.show-card__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line-strong);
+    width: 100%;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--gold-soft);
+    transition: gap 0.25s ease, color 0.25s ease;
+}
+
+.show-card__cta:hover {
+    gap: 16px;
+    color: var(--ink);
+}
+
+/* ---------- Contact form reassurance line ---------- */
+.form-reassure {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 4px 0 18px;
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+}
+
+.form-reassure i {
+    color: var(--gold-soft);
+}
+
+/* ---------- Closing call-to-action band ---------- */
+.final-cta {
+    position: relative;
+    padding: 110px 0;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(192, 138, 62, 0.16), transparent 60%),
+        var(--stage-raised);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.final-cta__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.final-cta .section-title {
+    max-width: 780px;
+    margin-inline: auto;
+}
+
+.final-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 34px;
+}
+
+@media (max-width: 1100px) {
+    .final-cta {
+        padding: 72px 0;
+    }
+}
+
+/* ---------- Desktop refinements from the review pass ---------- */
+@media (min-width: 1101px) {
+    /* Show cards: the call-to-action sits on one baseline across all three cards */
+    .shows-grid .show-card {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .shows-grid .show-card__cta {
+        margin-top: auto;
+    }
+
+    /* Closing band: tighter space between the subtitle and the buttons */
+    .final-cta .section-subtitle {
+        margin-block-end: 0;
+    }
+
+    .final-cta__actions {
+        margin-top: 36px;
+    }
+
+    /* Footer: centre every line so the layout reads as one block */
+    .site-footer .container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-tagline,
+    .footer-copy {
+        text-align: center;
+        font-family: var(--font-mono);
+    }
+}
+
+/* ---------- Nav "Check my date": appears only after the hero ---------- */
+@media (min-width: 1101px) {
+    .nav-cta {
+        transition: opacity 0.4s var(--ease), transform 0.4s var(--ease), visibility 0.4s;
+    }
+
+    .navbar:not(.is-past-hero) .nav-cta {
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px);
+        pointer-events: none;
+    }
+
+    .navbar.is-past-hero .nav-cta {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
+}
+
+/* ---------- Hero entrance: staggered rise-in on page load ---------- */
+@keyframes heroRise {
+    from { opacity: 0; transform: translateY(26px); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes heroPortrait {
+    from { opacity: 0; transform: translateX(24px) scale(0.97); }
+    to   { opacity: 1; transform: none; }
+}
+
+@media (min-width: 1101px) {
+    .hero-eyebrow   { animation: heroRise 0.8s var(--ease) 0.10s both; }
+    .hero-title     { animation: heroRise 0.9s var(--ease) 0.20s both; }
+    .hero-tagline   { animation: heroRise 0.8s var(--ease) 0.40s both; }
+    .hero-actions   { animation: heroRise 0.8s var(--ease) 0.55s both; }
+    .hero-proof     { animation: heroRise 0.8s var(--ease) 0.70s both; }
+    .hero .hero-visual__frame { animation: heroPortrait 1.2s var(--ease) 0.30s both; }
+}
+
+/* Users who prefer reduced motion get the final state immediately. */
+@media (min-width: 1101px) and (prefers-reduced-motion: reduce) {
+    .hero-eyebrow, .hero-title, .hero-tagline, .hero-actions,
+    .hero-proof, .hero .hero-visual__frame {
+        animation: none;
+    }
+}

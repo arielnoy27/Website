@@ -62,6 +62,7 @@ const CONFIG = Object.freeze({
     statsCountDuration:   1200,    // ms
     notificationTimeout:  5000,    // ms
     testimonialAutoplay:  7000,    // ms
+    showsAutoplay:        7000,    // ms
     cardsPerView:             3,    // testimonials on desktop
     swipeThreshold:          50,    // px — min swipe distance
 });
@@ -651,6 +652,75 @@ function initGalleryLightbox() {
    10.  CONTACT FORM
    ============================================================ */
 
+/* ============================================================
+   10.  VIDEO MODAL
+   ============================================================ */
+
+function initVideoModal() {
+    const triggers = $$('[data-video-id]');
+    if (!triggers.length) return;
+
+    triggers.forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+            const videoId = trigger.dataset.videoId;
+            if (!/^[A-Za-z0-9_-]{11}$/.test(videoId || '')) return;
+            openVideoModal(videoId, trigger.dataset.videoTitle || 'Video player', trigger);
+        });
+    });
+
+    function openVideoModal(videoId, title, trigger) {
+        const overlay = document.createElement('div');
+        overlay.className = 'video-modal';
+
+        const dialog = document.createElement('div');
+        dialog.className = 'video-modal__dialog';
+        dialog.setAttribute('role', 'dialog');
+        dialog.setAttribute('aria-modal', 'true');
+        dialog.setAttribute('aria-label', title);
+
+        const frame = document.createElement('iframe');
+        frame.className = 'video-modal__frame';
+        frame.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+        frame.title = title;
+        frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        frame.allowFullscreen = true;
+        frame.referrerPolicy = 'strict-origin-when-cross-origin';
+
+        const closeBtn = document.createElement('button');
+        closeBtn.className = 'video-modal__close';
+        closeBtn.type = 'button';
+        closeBtn.setAttribute('aria-label', document.documentElement.lang === 'he' ? 'סגירת הסרטון' : 'Close video');
+        closeBtn.innerHTML = '<i class="fas fa-times" aria-hidden="true"></i>';
+
+        dialog.append(frame, closeBtn);
+        overlay.appendChild(dialog);
+        document.body.appendChild(overlay);
+
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        closeBtn.focus();
+
+        function closeModal() {
+            frame.src = 'about:blank';
+            document.removeEventListener('keydown', handleKeydown);
+            overlay.remove();
+            document.body.style.overflow = previousOverflow;
+            trigger.focus();
+        }
+
+        function handleKeydown(event) {
+            if (event.key === 'Escape') closeModal();
+        }
+
+        closeBtn.addEventListener('click', closeModal);
+        overlay.addEventListener('click', (event) => {
+            if (event.target === overlay) closeModal();
+        });
+        document.addEventListener('keydown', handleKeydown);
+    }
+}
+
+
 function initContactForm() {
     const form = document.getElementById('contactForm');
     if (!form) return;
@@ -677,41 +747,104 @@ function initContactForm() {
         @keyframes slideOutRight { from { opacity:1; transform:translateX(0); }    to { opacity:0; transform:translateX(120%); } }
     `);
 
-    $$('input, select, textarea', form).forEach((field) => {
-        field.addEventListener('blur',  () => validateField(field));
-        field.addEventListener('input', () => resetFieldError(field));
-    });
-
-    form.addEventListener('submit', (e) => {
-        const fields = $$('[required]', form);
-        const allValid = fields.every((f) => validateField(f));
-
-        if (!allValid) {
-            e.preventDefault();
-            showNotification('Please fill in all required fields correctly.', 'error');
-            return;
-        }
-
-        const submitBtn = form.querySelector('[type="submit"]');
-        if (submitBtn) {
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending…';
-        }
-    });
-
+    form.noValidate = true;
+    form.querySelector('[type="submit"]').disabled = false;
+    const he = document.documentElement.lang.startsWith('he');
+    const text = he ? {
+        invalid: 'נא למלא את השדות המסומנים בצורה תקינה.',
+        sending: 'שולח…', success: 'ההודעה נשלחה. אחזור אליך בהקדם.',
+        failed: 'ההודעה לא התקבלה. נסו שוב או פנו בוואטסאפ.',
+        uncertain: 'לא ניתן לאשר שההודעה התקבלה. הפרטים נשמרו בטופס; אפשר לנסות שוב או לפנות בוואטסאפ.'
+    } : {
+        invalid: 'Please correct the highlighted fields.',
+        sending: 'Sending…', success: 'Message sent. I will get back to you soon.',
+        failed: 'Your message was not accepted. Please try again or contact me on WhatsApp.',
+        uncertain: 'We could not confirm receipt. Your details remain in the form; retry or contact me on WhatsApp.'
+    };
+    let sending = false;
+    const status = document.createElement('p');
+    status.setAttribute('role', 'status');
+    status.setAttribute('aria-live', 'polite');
+    form.appendChild(status);
+    const fields = $$('input:not([type="hidden"]), select, textarea', form);
     function validateField(field) {
-        if (!field.required) return true;
-
-        const valid = field.value.trim() !== '' &&
-            (field.type !== 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value));
-
-        field.style.borderColor = valid ? 'var(--gold)' : 'var(--wine-soft)';
+        let valid = field.checkValidity() && (!field.required || field.value.trim() !== '');
+        if (field.type === 'tel' && field.value.trim()) {
+            valid = valid && /^[+\d\s().-]+$/.test(field.value) &&
+                field.value.replace(/\D/g, '').length >= 7 &&
+                field.value.replace(/\D/g, '').length <= 15;
+        }
+        field.style.borderColor = valid ? '' : 'var(--wine-soft)';
+        field.setAttribute('aria-invalid', String(!valid));
         return valid;
     }
-
-    function resetFieldError(field) {
-        field.style.borderColor = '';
-    }
+    fields.forEach(field => {
+        field.addEventListener('blur', () => validateField(field));
+        field.addEventListener('input', () => {
+            field.style.borderColor = '';
+            field.removeAttribute('aria-invalid');
+            if (!sending) form.elements.submissionId.value = '';
+        });
+    });
+    form.addEventListener('submit', async e => {
+        e.preventDefault();
+        if (sending) return;
+        const results = fields.map(validateField);
+        if (results.includes(false)) {
+            status.textContent = text.invalid;
+            fields[results.indexOf(false)].focus();
+            return;
+        }
+        const id = form.elements.submissionId;
+        if (!id.value) id.value = crypto.randomUUID();
+        const button = form.querySelector('[type="submit"]');
+        const original = button.innerHTML;
+        const data = new FormData(form);
+        const direct = form.dataset.intake === 'supabase';
+        if (direct && !data.get('cf-turnstile-response')) {
+            status.textContent = he ? 'נא להשלים את אימות האבטחה.' : 'Please complete the security verification.';
+            return;
+        }
+        const payload = direct ? Object.fromEntries(data.entries()) : null;
+        if (direct) {
+            payload.turnstileToken = data.get('cf-turnstile-response');
+            delete payload['cf-turnstile-response'];
+        }
+        sending = true;
+        fields.forEach(field => { field.disabled = true; });
+        button.disabled = true;
+        button.textContent = text.sending;
+        status.textContent = '';
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 20000);
+        try {
+            const response = await fetch(form.action, {
+                method: 'POST', body: direct ? JSON.stringify(payload) : data,
+                headers: direct ? { Accept: 'application/json', 'Content-Type': 'application/json' } : { Accept: 'application/json' }, signal: controller.signal
+            });
+            if (!response.ok) {
+                status.textContent = text.failed;
+                return;
+            }
+            // Only explicit JSON success counts as acceptance, not an HTML challenge page.
+            const result = await response.json();
+            if ((direct && result.ok !== true) || result.errors || result.ok === false) {
+                status.textContent = text.uncertain;
+                return;
+            }
+            form.reset();
+            status.textContent = text.success;
+        } catch {
+            status.textContent = text.uncertain;
+        } finally {
+            clearTimeout(timer);
+            if (direct && typeof window.turnstile !== 'undefined') window.turnstile.reset();
+            sending = false;
+            fields.forEach(field => { field.disabled = false; });
+            button.disabled = false;
+            button.innerHTML = original;
+        }
+    });
 }
 
 function showNotification(message, type = 'success') {
@@ -896,6 +1029,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initStaggerReveal();
     initTestimonialsCarousel();
     initGalleryLightbox();
+    initVideoModal();
     initContactForm();
     initScrollTopButton();
     initScrollProgress();

@@ -1,14 +1,46 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Ariel Noy — professional magician and mentalist based in Israel, performing sophisticated close-up magic and mentalism for corporate events, conferences, weddings, and private celebrations worldwide.">
-    <meta name="keywords" content="magician, mentalist, corporate entertainment, event magician Israel, Ariel Noy, close-up magic, mind reader">
+    <meta name="description" content="אריאל נוי — מהנדס אלגוריתמים ביום, קוסם ומנטליסט בערב. מופעי מנטליזם וקסמים לאירועי חברה, מופעי סלון, בר/בת מצווה וחתונות, בעברית ובאנגלית.">
+    <meta name="keywords" content="קוסם, מנטליסט, אירועי חברה, מופע סלון, בר מצווה, בידור, אריאל נוי, קוסם ישראל">
     <meta name="author" content="Ariel Noy">
-    <title>Ariel Noy | Magician &amp; Mentalist</title>
+    <title>אריאל נוי | קוסם ומנטליסט לאירועי חברה, מופעי סלון ובר מצווה</title>
+    <link rel="canonical" href="https://arielnoymagic.com/">
+    <link rel="alternate" hreflang="he" href="https://arielnoymagic.com/">
+    <link rel="alternate" hreflang="en" href="https://arielnoymagic.com/index_en.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="אריאל נוי – קוסם ומנטליסט">
+    <meta property="og:title" content="אריאל נוי | קוסם ומנטליסט">
+    <meta property="og:description" content="רגעים של פליאה, הומור מדויק ואנשים שמתחברים. מופעי מנטליזם וקסמים בגובה העיניים, בעברית ובאנגלית.">
+    <meta property="og:url" content="https://arielnoymagic.com/">
+    <meta property="og:image" content="https://arielnoymagic.com/0.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Ariel Noy",
+        "alternateName": "אריאל נוי",
+        "jobTitle": "Magician and Mentalist",
+        "url": "https://arielnoymagic.com/",
+        "image": "https://arielnoymagic.com/0.png",
+        "areaServed": ["Israel", "Europe", "North America"],
+        "knowsLanguage": ["he", "en"],
+        "sameAs": [
+            "https://www.instagram.com/arielnoymagic/",
+            "https://www.tiktok.com/@arielnoymagic",
+            "https://www.youtube.com/@1arielnoy/featured",
+            "https://www.facebook.com/ariel.noy.5"
+        ]
+    }
+    </script>
     <link rel="icon" type="image/png" href="logo-mark.png">
     <link rel="stylesheet" href="base.css">
+    <link rel="stylesheet" href="conversion.css">
+    <link rel="stylesheet" href="desktop-conversion.css">
+    <link rel="stylesheet" href="testimonials.css">
     <script>
         /* Fetch exactly one of desktop.css / mobile.css — never both —
            using the same 1101px boundary as common.js's device-script
@@ -36,29 +68,33 @@
                 <img src="logo-mark.png" alt="" class="nav-brand__mark">
                 <span class="nav-brand__word">
                     <span class="nav-brand__name">ARIEL NOY</span>
-                    <span class="nav-brand__tag">Magician &amp; Mentalist</span>
+                    <span class="nav-brand__tag">קוסם ומנטליסט</span>
                 </span>
             </a>
 
             <ul class="nav-menu" id="navMenu">
-                <li><a href="#home"         class="nav-link">Home</a></li>
-                <li><a href="#experience"   class="nav-link">Experience</a></li>
-                <li><a href="#shows"        class="nav-link">Shows</a></li>
-                <li><a href="#gallery"      class="nav-link">Gallery</a></li>
-                <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
-                <li><a href="#faq"          class="nav-link">FAQ</a></li>
-                <li><a href="#about"        class="nav-link">About</a></li>
-                <li><a href="#contact"      class="nav-link">Contact</a></li>
+                <li><a href="#home"         class="nav-link">בית</a></li>
+                <li><a href="#experience"   class="nav-link">הסיפור</a></li>
+                <li><a href="#shows"        class="nav-link">סוגי אירועים</a></li>
+                <li><a href="#gallery"      class="nav-link">גלריה</a></li>
+                <li><a href="#testimonials" class="nav-link">המלצות</a></li>
+                <li><a href="#faq"          class="nav-link">שאלות</a></li>
+                <li><a href="#about"        class="nav-link">אודות</a></li>
+                <li><a href="#contact"      class="nav-link">יצירת קשר</a></li>
+                <li class="nav-menu__lang-item">
+                    <a href="index_en.html" class="nav-link nav-menu__lang-link">English</a>
+                </li>
             </ul>
 
             <div class="nav-actions">
-                <a href="hebrew.html" class="btn-lang" title="Switch to Hebrew">HE</a>
-                <a href="https://api.whatsapp.com/send?phone=972527590190" target="_blank" rel="noopener" class="btn-whatsapp" title="WhatsApp">
+                <a href="#contact" class="btn btn--gold nav-cta" data-cta="nav-book">בדקו את התאריך</a>
+                <a href="index_en.html" class="btn-lang" title="Switch to English">EN</a>
+                <a href="https://api.whatsapp.com/send?phone=972527590190" target="_blank" rel="noopener" class="btn-whatsapp" title="WhatsApp" data-wa-message="היי אריאל, אשמח לבדוק זמינות ולקבל פרטים לגבי מופע לאירוע..." data-cta="nav-whatsapp">
                     <i class="fab fa-whatsapp"></i>
                 </a>
             </div>
 
-            <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navMenu">
+            <button class="hamburger" id="hamburger" aria-label="פתח תפריט" aria-expanded="false" aria-controls="navMenu">
                 <span></span><span></span><span></span>
             </button>
         </div>
@@ -73,63 +109,92 @@
             <div class="hero-content">
                 <p class="hero-eyebrow">
                     <span class="hero-eyebrow-line"></span>
-                    B.Sc Electrical Eng. // Mentalist
+                    אריאל נוי · קוסם ומנטליסט
                 </p>
-                <h1 class="hero-title">Ariel<br>Noy</h1>
-                <p class="hero-tagline">Sleight of hand, feats of mind — built for rooms that expect more.</p>
+                <h1 class="hero-title">רגעים של פליאה,<br>הומור מדויק<br>ואנשים שמתחברים</h1>
+
+                <p class="hero-tagline">מופע מנטליזם וקסמים בגובה העיניים. לא כדי להראות כמה אני יודע, אלא כדי ליצור ערב שמרגיש אחרת מכל מה שהאורחים שלכם הכירו.</p>
                 <div class="hero-actions">
-                    <a href="#contact" class="btn btn--gold">Book Your Event</a>
-                    <a href="#experience" class="btn btn--ghost">Watch the Reel</a>
+                    <a href="#contact" class="btn btn--gold" data-cta="hero-primary">קבלו הצעה</a>
+                    <button type="button" class="btn btn--ghost" data-video-id="vUmVnduBFHs" data-video-title="אריאל נוי – קטע מהמופע" data-cta="hero-reel">צפו בקטע מהמופע</button>
                 </div>
             </div>
 
             <div class="hero-visual">
                 <div class="hero-visual__halo" aria-hidden="true"></div>
                 <div class="hero-visual__ring" aria-hidden="true"></div>
-                <div class="hero-visual__frame reg-corner">
-                    <img src="0.png" alt="Ariel Noy fanning a deck of cards, mid-performance" class="hero-visual__photo">
+                <div class="hero-visual__frame">
+                    <img src="0.png" alt="אריאל נוי פורס חפיסת קלפים במהלך מופע" class="hero-visual__photo">
                 </div>
-                <span class="spec-tag">FIG. 01 — SUBJECT: A. NOY — TOL. ±0.0mm</span>
             </div>
         </div>
     </section>
 
-    <!-- ===================== EXPERIENCE ===================== -->
+    <!-- ===================== CLIENTS ===================== -->
+    <section class="clients-section" id="clients">
+        <div class="container">
+            <div class="section-head section-head--center" data-reveal>
+                <p class="eyebrow" style="justify-content:center"><span class="mark">▲</span> לקוחות</p>
+                <h2 class="section-title">בין לקוחותינו</h2>
+            </div>
+            <div class="clients-marquee" dir="ltr" role="region" aria-label="ארגונים שאריאל הופיע עבורם">
+                <div class="clients-track">
+                    <ul class="clients-group">
+                        <li class="client-item"><img class="client-logo client-logo--efrata" src="logos/removeBG/efrata.png" alt="אפרתה" loading="lazy"></li>
+                        <li class="client-item"><img class="client-logo client-logo--hevron" src="logos/removeBG/hevron.png" alt="ישיבת חברון" loading="lazy"></li>
+                        <li class="client-item"><img class="client-logo client-logo--idf" src="logos/removeBG/idf.png" alt="צה״ל" loading="lazy"></li>
+                        <li class="client-item"><img class="client-logo client-logo--malam" src="logos/removeBG/malam-team.png" alt="MalamTeam" loading="lazy"></li>
+                        <li class="client-item"><img class="client-logo client-logo--queens" src="logos/removeBG/queenHebrew2.png" alt="Queens Hebrew Academy" loading="lazy"></li>
+                        <li class="client-item"><img class="client-logo client-logo--yiot" src="logos/removeBG/yiot.png" alt="Young Israel of Tenafly" loading="lazy"></li>
+                    </ul>
+                    <ul class="clients-group" aria-hidden="true">
+                        <li class="client-item"><img class="client-logo client-logo--efrata" src="logos/removeBG/efrata.png" alt="" loading="lazy"></li>
+                        <li class="client-item"><img class="client-logo client-logo--hevron" src="logos/removeBG/hevron.png" alt="" loading="lazy"></li>
+                        <li class="client-item"><img class="client-logo client-logo--idf" src="logos/removeBG/idf.png" alt="" loading="lazy"></li>
+                        <li class="client-item"><img class="client-logo client-logo--malam" src="logos/removeBG/malam-team.png" alt="" loading="lazy"></li>
+                        <li class="client-item"><img class="client-logo client-logo--queens" src="logos/removeBG/queenHebrew2.png" alt="" loading="lazy"></li>
+                        <li class="client-item"><img class="client-logo client-logo--yiot" src="logos/removeBG/yiot.png" alt="" loading="lazy"></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== THE STORY (why this show) ===================== -->
     <section class="experience-section" id="experience">
         <div class="container">
             <div class="experience-grid">
                 <div class="experience-content" data-reveal>
-                    <p class="eyebrow"><span class="mark">▲</span> The Experience</p>
-                    <h2 class="section-title">Sharp, Interactive,<br>Built Around the Room</h2>
+                    <p class="eyebrow"><span class="mark">▲</span> הסיפור</p>
+                    <h2 class="section-title">הדיוק של מהנדס,<br>הקסם של מנטליסט</h2>
+                    <p class="section-subtitle">ביום אני מהנדס אלגוריתמים. בערב אני על הבמה, או ליד השולחן, ומשלב את מה שלמדתי על דיוק, הסתברות ופסיכולוגיה כדי ליצור רגעים שהאורחים לא צפו. המטרה היא שהקהל יישאר במרכז: כולם מעורבים, כולם צוחקים, ואף אחד לא מרגיש מובך.</p>
                     <ul class="feature-list">
                         <li class="feature-item">
-                            <span class="feature-icon"><i class="fas fa-laugh"></i></span>
-                            <span class="feature-label">Funny and full of genuine wonder</span>
-                        </li>
-                        <li class="feature-item">
-                            <span class="feature-icon"><i class="fas fa-user-check"></i></span>
-                            <span class="feature-label">Content personalized to your event</span>
+                            <span class="feature-icon"><i class="fas fa-magnifying-glass"></i></span>
+                            <span class="feature-label">ירידה לפרטים הקטנים של כל אירוע</span>
                         </li>
                         <li class="feature-item">
                             <span class="feature-icon"><i class="fas fa-users"></i></span>
-                            <span class="feature-label">Built on audience participation</span>
+                            <span class="feature-label">קריאה של הקבוצה, ותזמון הרגעים לפיה</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon"><i class="fas fa-face-smile"></i></span>
+                            <span class="feature-label">רגעים בלתי צפויים שגורמים לאנשים להסתכל אחד על השני ולחייך</span>
                         </li>
                         <li class="feature-item">
                             <span class="feature-icon"><i class="fas fa-language"></i></span>
-                            <span class="feature-label">Performed in English &amp; Hebrew</span>
+                            <span class="feature-label">מופע שמותאם למקום, לקהל ולמטרה</span>
                         </li>
                     </ul>
                 </div>
 
                 <div class="experience-video" data-reveal>
                     <div class="video-wrapper">
-                        <iframe
-                            src="https://www.youtube.com/embed/vUmVnduBFHs"
-                            title="Ariel Noy – Magic Performance Highlight"
-                            frameborder="0"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                            allowfullscreen loading="lazy">
-                        </iframe>
+                        <button class="video-launch" type="button" data-video-id="vUmVnduBFHs" data-video-title="אריאל נוי – קטע מהמופע">
+                            <img src="https://i.ytimg.com/vi/vUmVnduBFHs/hqdefault.jpg" alt="אריאל נוי מופיע בקסם" loading="lazy">
+                            <span class="video-launch__play" aria-hidden="true"><i class="fas fa-play"></i></span>
+                            <span class="video-launch__label">צפו בקטע מהמופע</span>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -140,39 +205,91 @@
     <section class="shows-section" id="shows">
         <div class="container">
             <div class="section-head section-head--center" data-reveal>
-                <p class="eyebrow" style="justify-content:center"><span class="mark">▲</span> Show Types</p>
-                <h2 class="section-title">Three Formats, One Standard</h2>
-                <p class="section-subtitle">Professional entertainment tailored to your event, your venue, and your guest list.</p>
+                <p class="eyebrow" style="justify-content:center"><span class="mark">▲</span> סוגי אירועים</p>
+                <h2 class="section-title">שלושה סוגי אירועים, רמה אחת</h2>
+                <p class="section-subtitle">כל מופע נבנה מחדש לפי האירוע, המקום והאורחים שלכם.</p>
             </div>
 
-            <div class="shows-grid" id="showsGrid" data-reveal>
+            <div class="shows-carousel">
+            <div class="shows-carousel-viewport">
+                <div class="shows-grid" id="showsGrid" data-reveal>
                 <article class="show-card">
                     <div class="show-card-accent"></div>
-                    <div class="show-card-icon"><i class="fas fa-hand-sparkles"></i></div>
-                    <h3 class="show-card-title">Close-Up Magic</h3>
-                    <p class="show-card-body">Intimate, interactive magic performed right before your eyes. Perfect for cocktail hours, table-to-table entertainment at dinners, or mingling events. Cards, coins, and everyday objects defy logic mere inches from your guests' faces — a personal approach that gives every guest their own unforgettable moment.</p>
+                    <div class="show-card-icon"><i class="fas fa-champagne-glasses"></i></div>
+                    <h3 class="show-card-title">מופע סלון ואירוע פרטי</h3>
+                    <p class="show-card-body">אירוח קרוב בסלון הביתי, לכ-20 עד 40 אורחים: ימי הולדת עגולים, ערבי חברים וחגיגות משפחתיות. ככל שהקהל קטן יותר, המופע אישי יותר.</p>
+                    <a href="#contact" class="show-card__cta" data-event-type="private" data-cta="show-private">תכננו מופע סלון <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
                 </article>
 
                 <article class="show-card">
                     <div class="show-card-accent"></div>
                     <div class="show-card-icon"><i class="fas fa-building"></i></div>
-                    <h3 class="show-card-title">Corporate Events</h3>
-                    <p class="show-card-body">Sophisticated entertainment that breaks the ice and energizes the room. Ideal for conferences, product launches, company celebrations, and team-building events. Shows can be customized to include your company's messaging, values, or product themes — magic that's relevant to your specific business objectives.</p>
+                    <h3 class="show-card-title">אירועי חברה וצוות</h3>
+                    <p class="show-card-body">תוכן אינטראקטיבי ששובר קרח ומחבר בין עובדים למנהלים, בכנסים, בהשקות ובהרמת כוסית. התוכן נשען על המסרים שלכם, ולא על קלישאות.</p>
+                    <a href="#contact" class="show-card__cta" data-event-type="corporate" data-cta="show-corporate">בקשו הצעה לאירוע חברה <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
                 </article>
 
                 <article class="show-card">
                     <div class="show-card-accent"></div>
-                    <div class="show-card-icon"><i class="fas fa-champagne-glasses"></i></div>
-                    <h3 class="show-card-title">Private Events</h3>
-                    <p class="show-card-body">From birthdays and anniversaries to Bar/Bat Mitzvahs and holiday parties, every show is tailored to the occasion. Adaptable to any venue size and guest count, with content matched to your specific audience — so the moment stays personal, not generic.</p>
+                    <div class="show-card-icon"><i class="fas fa-star-of-david"></i></div>
+                    <h3 class="show-card-title">בר/בת מצווה ואירועי משפחה</h3>
+                    <p class="show-card-body">מופע מרכזי או קבלת פנים שמדבר גם לבני הנוער וגם למבוגרים באותו החדר. רמה גבוהה, בלי הפעלות ילדותיות, לגילאי 10 ומעלה.</p>
+                    <a href="#contact" class="show-card__cta" data-event-type="bar-mitzvah" data-cta="show-bar-mitzvah">תכננו את האירוע שלנו <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
                 </article>
+                </div>
+            </div>
+            <div class="shows-carousel-nav">
+                <button class="carousel-btn carousel-btn--prev" id="showsPrev" aria-label="המופע הקודם">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <div class="carousel-dots" id="showsDots" aria-label="ניווט מופעים">
+                    <button class="carousel-dot active" aria-label="מופע 1"></button>
+                    <button class="carousel-dot"        aria-label="מופע 2"></button>
+                    <button class="carousel-dot"        aria-label="מופע 3"></button>
+                </div>
+                <button class="carousel-btn carousel-btn--next" id="showsNext" aria-label="המופע הבא">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== HOW IT WORKS ===================== -->
+    <section class="booking-section" id="booking">
+        <div class="container">
+            <div class="section-head section-head--center" data-reveal>
+                <p class="eyebrow" style="justify-content:center"><span class="mark">▲</span> איך זה עובד</p>
+                <h2 class="section-title">מההודעה הראשונה ועד המופע, בשלושה שלבים</h2>
             </div>
 
-            <div class="carousel-dots" id="showsDots" aria-label="Show navigation">
-                <button class="carousel-dot active" aria-label="Show 1"></button>
-                <button class="carousel-dot"        aria-label="Show 2"></button>
-                <button class="carousel-dot"        aria-label="Show 3"></button>
-            </div>
+            <ol class="booking-steps" data-reveal>
+                <li class="booking-step">
+                    <span class="booking-step__num">1</span>
+                    <h3 class="booking-step__title">ספרו לי על האירוע</h3>
+                    <p class="booking-step__body">שלחו תאריך, עיר או מקום ומספר אורחים. הודעה קצרה או הקלטה קולית בוואטסאפ מספיקות.</p>
+                </li>
+                <li class="booking-step">
+                    <span class="booking-step__num">2</span>
+                    <h3 class="booking-step__title">קבלו הצעה מותאמת אישית</h3>
+                    <p class="booking-step__body">אחזור אליכם תוך 24 שעות עם הצעה שמותאמת לאירוע שלכם: הפורמט, האורך והמסרים שחשובים לכם.</p>
+                </li>
+                <li class="booking-step">
+                    <span class="booking-step__num">3</span>
+                    <h3 class="booking-step__title">אשרו עם מקדמה</h3>
+                    <p class="booking-step__body">מקדמה מבטיחה את התאריך שלכם. מכאן אני מלווה את התכנון איתכם.</p>
+                </li>
+            </ol>
+
+            <aside class="booking-note" aria-label="סיכום מדיניות ביטול" data-reveal>
+                <p class="booking-note__label"><i class="fas fa-calendar-check" aria-hidden="true"></i> מדיניות ביטול, בקצרה</p>
+                <ul class="booking-note__tiers">
+                    <li><strong>90+ ימים</strong> לפני האירוע: החזר מלא בניכוי המקדמה</li>
+                    <li><strong>60–90 ימים</strong> לפני: החזר של 50%</li>
+                    <li><strong>פחות מ-60 ימים</strong>: התשלום המלא לא יוחזר</li>
+                </ul>
+                <a href="#faq" class="booking-note__link">לקריאת התנאים המלאים <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+            </aside>
         </div>
     </section>
 
@@ -180,50 +297,43 @@
     <section class="gallery-section" id="gallery">
         <div class="container">
             <div class="section-head" data-reveal>
-                <p class="eyebrow"><span class="mark">▲</span> Gallery</p>
-                <h2 class="section-title">On Stage, Up Close</h2>
+                <p class="eyebrow"><span class="mark">▲</span> גלריה</p>
+                <h2 class="section-title">מהבמה ועד מקרוב</h2>
             </div>
             <div class="gallery-grid" data-reveal>
                 <figure class="gallery-item">
-                    <img src="22.png" alt="Ariel Noy holding up a single playing card" loading="lazy">
+                    <img src="22.png" alt="אריאל נוי מחזיק קלף יחיד" loading="lazy">
                     <figcaption class="gallery-overlay"><i class="fas fa-expand"></i></figcaption>
                 </figure>
                 <figure class="gallery-item">
-                    <img src="1.JPG" alt="Close-up card magic performed for a guest" loading="lazy">
+                    <img src="1.JPG" alt="קסמי קלוז-אפ עבור אורח באירוע" loading="lazy">
                     <figcaption class="gallery-overlay"><i class="fas fa-expand"></i></figcaption>
                 </figure>
                 <figure class="gallery-item">
-                    <img src="6.JPG" alt="Corporate stage talk with a mentalism prediction board" loading="lazy">
+                    <img src="6.JPG" alt="הרצאה עסקית עם לוח ניבויים מנטליסטי" loading="lazy">
                     <figcaption class="gallery-overlay"><i class="fas fa-expand"></i></figcaption>
                 </figure>
                 <figure class="gallery-item">
-                    <img src="9.JPG" alt="Rubik's cube mentalism routine" loading="lazy">
+                    <img src="9.JPG" alt="תרגיל מנטליזם עם קוביות הונגריות" loading="lazy">
                     <figcaption class="gallery-overlay"><i class="fas fa-expand"></i></figcaption>
                 </figure>
                 <figure class="gallery-item">
-                    <img src="11.png" alt="A cascading spread of playing cards" loading="lazy">
+                    <img src="11.png" alt="פריסת קלפים מדורגת" loading="lazy">
                     <figcaption class="gallery-overlay"><i class="fas fa-expand"></i></figcaption>
                 </figure>
                 <figure class="gallery-item">
-                    <img src="2.JPG" alt="Stage mentalism performance with dramatic lighting" loading="lazy">
+                    <img src="2.JPG" alt="מופע מנטליזם על הבמה עם תאורה דרמטית" loading="lazy">
                     <figcaption class="gallery-overlay"><i class="fas fa-expand"></i></figcaption>
                 </figure>
                 <figure class="gallery-item">
-                    <img src="8.JPG" alt="Ariel Noy engaging with the audience" loading="lazy">
+                    <img src="8.JPG" alt="אריאל נוי בקשר עם הקהל" loading="lazy">
                     <figcaption class="gallery-overlay"><i class="fas fa-expand"></i></figcaption>
                 </figure>
                 <figure class="gallery-item">
-                    <img src="23.png" alt="A card trick captured mid-performance" loading="lazy">
+                    <img src="5.jpg" alt="טריק קלפים בזמן ביצוע" loading="lazy">
                     <figcaption class="gallery-overlay"><i class="fas fa-expand"></i></figcaption>
                 </figure>
-                <figure class="gallery-item">
-                    <img src="5.jpg" alt="Live performance for a private event" loading="lazy">
-                    <figcaption class="gallery-overlay"><i class="fas fa-expand"></i></figcaption>
-                </figure>
-                <figure class="gallery-item">
-                    <img src="3.png" alt="Ariel Noy with a pair of Rubik's cubes" loading="lazy">
-                    <figcaption class="gallery-overlay"><i class="fas fa-expand"></i></figcaption>
-                </figure>
+
             </div>
         </div>
     </section>
@@ -232,68 +342,78 @@
     <section class="testimonials-section" id="testimonials">
         <div class="container">
             <div class="section-head section-head--center" data-reveal>
-                <p class="eyebrow" style="justify-content:center"><span class="mark">▲</span> In Their Words</p>
-                <h2 class="section-title">What Clients Say</h2>
+                <p class="eyebrow" style="justify-content:center"><span class="mark">▲</span> מהלקוחות</p>
+                <h2 class="section-title">מה הלקוחות אומרים</h2>
             </div>
 
             <div class="testimonials-carousel" data-reveal>
-                <button class="carousel-btn carousel-btn--prev" id="prevBtn" aria-label="Previous">
-                    <i class="fas fa-chevron-left"></i>
+                <button class="carousel-btn carousel-btn--prev" id="prevBtn" aria-label="הקודם">
+                    <i class="fas fa-chevron-right"></i>
                 </button>
 
                 <div class="carousel-track-wrapper">
                     <div class="testimonials-track" id="testimonialsSlider">
 
                         <blockquote class="testimonial-card">
-                            <i class="fas fa-quote-left testimonial-quote" aria-hidden="true"></i>
-                            <p>"Ariel performed at our company's annual conference and absolutely stole the show! His blend of humor and mind-blowing magic had our entire team engaged and talking about it for weeks. The way he incorporated our company values into his performance was brilliant. Professional, punctual, and phenomenal—we'll definitely book him again!"</p>
+                            <i class="fas fa-quote-right testimonial-quote" aria-hidden="true"></i>
+                            <span class="testimonial-tag">כנס חברה</span>
+                            <p>״אריאל הופיע בכנס השנתי של חברתנו והיה לכוכב של הערב! שילוב ההומור והקסמים המדהימים שלו שמר את כל הצוות שלנו מעורב ודיבר על כך שבועות לאחר מכן. האופן שבו שילב את ערכי החברה שלנו במופע שלו היה גאוני. מקצועי, דייקן ומדהים.״</p>
                             <footer class="testimonial-author">
-                                <strong>Sarah Cohen</strong>
-                                <span>CEO, TechVision Ltd</span>
+                                <span class="testimonial-avatar" aria-hidden="true">שכ</span>
+                                <div class="testimonial-who"><strong>שרה כהן</strong>
+                                <span>מנכ״ל, TechVision Ltd</span></div>
                             </footer>
                         </blockquote>
 
                         <blockquote class="testimonial-card">
-                            <i class="fas fa-quote-left testimonial-quote" aria-hidden="true"></i>
-                            <p>"We hired Ariel for our wedding cocktail hour and it was hands down the best decision we made! Our guests are still raving about the close-up magic. He made everyone feel special, and the photos of people's shocked faces are priceless."</p>
+                            <i class="fas fa-quote-right testimonial-quote" aria-hidden="true"></i>
+                            <span class="testimonial-tag">קבלת פנים לחתונה</span>
+                            <p>״שכרנו את אריאל לשעת קוקטייל החתונה שלנו וזו הייתה ללא ספק ההחלטה הכי טובה שקיבלנו! האורחים שלנו עדיין מתלהבים מהקסם. הוא גרם לכולם להרגיש מיוחדים, והתמונות של פניהם המומים של האנשים הן לא יסולא בפז.״</p>
                             <footer class="testimonial-author">
-                                <strong>Michael &amp; Rachel Levi</strong>
-                                <span>Wedding Couple</span>
+                                <span class="testimonial-avatar" aria-hidden="true">מל</span>
+                                <div class="testimonial-who"><strong>מיכאל ורחל לוי</strong>
+                                <span>זוג חתונה</span></div>
                             </footer>
                         </blockquote>
 
                         <blockquote class="testimonial-card">
-                            <i class="fas fa-quote-left testimonial-quote" aria-hidden="true"></i>
-                            <p>"As an event planner, I've worked with many entertainers, but Ariel stands out. His professionalism is impeccable—from initial consultation to final performance. He read the room perfectly, adjusted his show on the fly, and had our guests absolutely mesmerized."</p>
+                            <i class="fas fa-quote-right testimonial-quote" aria-hidden="true"></i>
+                            <span class="testimonial-tag">נקודת מבט של מתכנן אירועים</span>
+                            <p>״כמתכנן אירועים, עבדתי עם בדרנים רבים, אבל אריאל בולט. המקצועיות שלו ללא דופי — מהייעוץ הראשוני ועד להופעה הסופית. הוא קרא את האולם בצורה מושלמת, התאים את המופע תוך כדי תנועה, והקסים לחלוטין את האורחים שלנו.״</p>
                             <footer class="testimonial-author">
-                                <strong>David Goldstein</strong>
-                                <span>Event Director, Prestige Events</span>
+                                <span class="testimonial-avatar" aria-hidden="true">דג</span>
+                                <div class="testimonial-who"><strong>דוד גולדשטיין</strong>
+                                <span>מנהל אירועים, Prestige Events</span></div>
                             </footer>
                         </blockquote>
 
                         <blockquote class="testimonial-card">
-                            <i class="fas fa-quote-left testimonial-quote" aria-hidden="true"></i>
-                            <p>"Ariel performed at my son's Bar Mitzvah and created memories we'll cherish forever. He engaged both the kids and adults with different styles of magic, making sure everyone felt included. The mentalism portion with the adults was particularly impressive—how did he know those things?!"</p>
+                            <i class="fas fa-quote-right testimonial-quote" aria-hidden="true"></i>
+                            <span class="testimonial-tag">בר מצווה</span>
+                            <p>״אריאל הופיע בבר המצווה של בני ויצר זיכרונות שננצור לנצח. הוא שיתף את הילדים והמבוגרים בסגנונות שונים של קסמים. קטע המנטליזם עם המבוגרים היה מרשים במיוחד — איך הוא ידע את הדברים האלה?!״</p>
                             <footer class="testimonial-author">
-                                <strong>Miriam Shapiro</strong>
-                                <span>Private Event Host</span>
+                                <span class="testimonial-avatar" aria-hidden="true">מש</span>
+                                <div class="testimonial-who"><strong>מרים שפירו</strong>
+                                <span>מארחת אירוע פרטי</span></div>
                             </footer>
                         </blockquote>
 
                         <blockquote class="testimonial-card">
-                            <i class="fas fa-quote-left testimonial-quote" aria-hidden="true"></i>
-                            <p>"We brought Ariel in for our international tech summit with attendees from 15 countries. His ability to perform seamlessly in both English and Hebrew, along with his tech-relevant humor, made him perfect for our crowd. Our feedback surveys mentioned him more than any speaker."</p>
+                            <i class="fas fa-quote-right testimonial-quote" aria-hidden="true"></i>
+                            <span class="testimonial-tag">כנס טכנולוגי בינלאומי</span>
+                            <p>״הזמנו את אריאל לכנס הטכנולוגי הבינלאומי שלנו, עם משתתפים מ-15 מדינות. הוא עבר בצורה חלקה בין עברית לאנגלית, והומור שרלוונטי לעולם הטכנולוגיה הפך אותו למושלם לקהל שלנו. סקרי המשוב הזכירו אותו יותר מכל מרצה אחר.״</p>
                             <footer class="testimonial-author">
-                                <strong>Dr. Yael Rosenberg</strong>
-                                <span>Conference Organizer, GlobalTech Summit</span>
+                                <span class="testimonial-avatar" aria-hidden="true">יר</span>
+                                <div class="testimonial-who"><strong>ד״ר יעל רוזנברג</strong>
+                                <span>מארגנת כנסים, GlobalTech Summit</span></div>
                             </footer>
                         </blockquote>
 
                     </div>
                 </div>
 
-                <button class="carousel-btn carousel-btn--next" id="nextBtn" aria-label="Next">
-                    <i class="fas fa-chevron-right"></i>
+                <button class="carousel-btn carousel-btn--next" id="nextBtn" aria-label="הבא">
+                    <i class="fas fa-chevron-left"></i>
                 </button>
             </div>
 
@@ -301,152 +421,72 @@
         </div>
     </section>
 
-    <!-- ===================== CLIENTS ===================== -->
-    <section class="clients-section" id="clients">
-        <div class="container">
-            <div class="section-head section-head--center" data-reveal>
-                <p class="eyebrow" style="justify-content:center"><span class="mark">▲</span> Trusted By</p>
-                <h2 class="section-title">On the Guest List At</h2>
-            </div>
-            <ul class="clients-grid" data-reveal>
-                <li class="client-item"><span>Google</span></li>
-                <li class="client-item"><span>Microsoft</span></li>
-                <li class="client-item"><span>Intel</span></li>
-                <li class="client-item"><span>Amazon</span></li>
-                <li class="client-item"><span>Facebook</span></li>
-                <li class="client-item"><span>Wix</span></li>
-                <li class="client-item"><span>Mobileye</span></li>
-                <li class="client-item"><span>Nice Systems</span></li>
-            </ul>
-        </div>
-    </section>
-
     <!-- ===================== FAQ ===================== -->
     <section class="faq-section" id="faq">
         <div class="container">
             <div class="section-head" data-reveal>
-                <p class="eyebrow"><span class="mark">▲</span> Before You Book</p>
-                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="eyebrow"><span class="mark">▲</span> לפני ההזמנה</p>
+                <h2 class="section-title">שאלות נפוצות</h2>
             </div>
 
             <div class="faq-list" data-reveal>
 
                 <details class="faq-item">
                     <summary class="faq-question">
-                        How far in advance should I book?
+                        למי המופע מתאים?
                         <i class="fas fa-chevron-down" aria-hidden="true"></i>
                     </summary>
                     <div class="faq-body">
                         <div class="faq-answer">
-                            <p>For optimal availability, I recommend booking 3–6 months in advance, especially for peak seasons (June–August and November–December). However, I always do my best to accommodate last-minute requests. Feel free to reach out regardless of timing—I'll always try to make it work!</p>
+                            <p>למארגני אירועים, חברות, משפחות וזוגות שרוצים ערב מיוחד ומדויק. המופע מתאים לקהל בוגר, וגם לנוער מגיל 10 ומעלה. הוא נבנה סביב האורחים שלכם, ולא סביב הקוסם.</p>
                         </div>
                     </div>
                 </details>
 
                 <details class="faq-item">
                     <summary class="faq-question">
-                        What types of events do you perform at?
+                        כמה זמן נמשך המופע?
                         <i class="fas fa-chevron-down" aria-hidden="true"></i>
                     </summary>
                     <div class="faq-body">
                         <div class="faq-answer">
-                            <p>I perform at corporate functions, conferences, product launches, team-building events, weddings, birthdays, Bar and Bat Mitzvahs, anniversaries, holiday parties, fundraisers, and private celebrations. Each performance is tailored to match the specific tone and objectives of your event.</p>
+                            <p>מופע מרכזי נמשך בדרך כלל כ-45 עד 90 דקות. תוכן של קבלת פנים או קוקטייל יכול להיות קצר או ארוך יותר, לפי הצורך. בשיחה הראשונה נקבע את האורך המתאים לאירוע שלכם.</p>
                         </div>
                     </div>
                 </details>
 
                 <details class="faq-item">
                     <summary class="faq-question">
-                        How long is a typical performance?
+                        מה נדרש מהמקום?
                         <i class="fas fa-chevron-down" aria-hidden="true"></i>
                     </summary>
                     <div class="faq-body">
                         <div class="faq-answer">
-                            <p>Performance lengths are fully flexible. Close-up magic sets typically run 1–3 hours. Stage shows range from 20-minute openers to 45–90 minute headline performances. During our consultation, we'll determine the perfect duration and format for your schedule.</p>
+                            <p>במופע סלון אני צריך מעט מאוד: מקום לשבת ולעמוד סביב השולחן. לאירועים גדולים יותר אני צריך אזור הופעה (לפחות 3×4 מטרים), מיקרופון אלחוטי ומערכת הגברה בסיסית. אשלח לכם מפרט טכני מסודר אחרי שנדבר.</p>
                         </div>
                     </div>
                 </details>
 
                 <details class="faq-item">
                     <summary class="faq-question">
-                        Do you perform close-up magic, stage shows, or both?
+                        איך משריינים תאריך?
                         <i class="fas fa-chevron-down" aria-hidden="true"></i>
                     </summary>
                     <div class="faq-body">
                         <div class="faq-answer">
-                            <p>Both! Many clients choose a combination: close-up magic during cocktails/dinner, followed by a stage performance as the main event. I'll help you choose the perfect format based on your venue, audience size, and event flow.</p>
+                            <p>שלחו לי את התאריך והפרטים דרך הטופס, בוואטסאפ או במייל. אני חוזר עם הצעה, ואחרי שמסכימים, מקדמה משריינת את התאריך. מומלץ לפנות 3 עד 6 חודשים מראש, במיוחד לעונות השיא (יוני–אוגוסט ונובמבר–דצמבר).</p>
                         </div>
                     </div>
                 </details>
 
                 <details class="faq-item">
                     <summary class="faq-question">
-                        What do you need from the venue?
+                        מה מדיניות הביטול?
                         <i class="fas fa-chevron-down" aria-hidden="true"></i>
                     </summary>
                     <div class="faq-body">
                         <div class="faq-answer">
-                            <p>For close-up magic I'm self-contained and need minimal space. For stage shows I typically need a performance area (at least 3×4 m), access to a sound system with wireless microphone, and basic lighting. I'll provide a detailed technical rider once we discuss your event.</p>
-                        </div>
-                    </div>
-                </details>
-
-                <details class="faq-item">
-                    <summary class="faq-question">
-                        Do you travel for events?
-                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
-                    </summary>
-                    <div class="faq-body">
-                        <div class="faq-answer">
-                            <p>Absolutely! I perform throughout Israel and am available for international bookings. I've performed across Europe, North America, and other regions. Travel fees may apply depending on the location, which we'll discuss during the booking process.</p>
-                        </div>
-                    </div>
-                </details>
-
-                <details class="faq-item">
-                    <summary class="faq-question">
-                        Can you customize the show for our event?
-                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
-                    </summary>
-                    <div class="faq-body">
-                        <div class="faq-answer">
-                            <p>Yes—customization is one of my specialties. For corporate events I can incorporate your company messaging and brand values. For private events I tailor content to the guest of honor's interests. Every show is a unique experience built around your vision.</p>
-                        </div>
-                    </div>
-                </details>
-
-                <details class="faq-item">
-                    <summary class="faq-question">
-                        What languages do you perform in?
-                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
-                    </summary>
-                    <div class="faq-body">
-                        <div class="faq-answer">
-                            <p>I perform fluently in both English and Hebrew, and can seamlessly switch between languages or perform in both during the same show. I can also adapt my performance to be largely visual for mixed-language audiences.</p>
-                        </div>
-                    </div>
-                </details>
-
-                <details class="faq-item">
-                    <summary class="faq-question">
-                        How do I book you for my event?
-                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
-                    </summary>
-                    <div class="faq-body">
-                        <div class="faq-answer">
-                            <p>Start by contacting me via the form below, email, phone, or WhatsApp. We'll have a consultation to discuss your event, then I'll send a customized proposal. Once agreed, a deposit secures your date and I'll coordinate closely with you throughout the planning process.</p>
-                        </div>
-                    </div>
-                </details>
-
-                <details class="faq-item">
-                    <summary class="faq-question">
-                        What is your cancellation policy?
-                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
-                    </summary>
-                    <div class="faq-body">
-                        <div class="faq-answer">
-                            <p>Cancellations 90+ days before the event receive a full refund minus the deposit. Cancellations 60–90 days out receive a 50% refund. Within 60 days, the full payment is forfeited as I've typically turned down other bookings for that date. Rescheduling is usually easier to accommodate.</p>
+                            <p>ביטול 90 יום ומעלה לפני האירוע מקבל החזר מלא בניכוי המקדמה. ביטול 60 עד 90 יום לפני מקבל החזר של 50%. בפחות מ-60 יום התשלום המלא לא יוחזר, כי בדרך כלל כבר סגרתי את התאריך לאירועים אחרים. דחיית מועד קלה בדרך כלל הרבה יותר מביטול, ולכן כדאי לספר מוקדם.</p>
                         </div>
                     </div>
                 </details>
@@ -459,44 +499,29 @@
     <section class="about-section" id="about">
         <div class="container">
             <div class="section-head" data-reveal>
-                <p class="eyebrow"><span class="mark">▲</span> The Magician</p>
-                <h2 class="section-title">About Ariel Noy</h2>
+                <p class="eyebrow"><span class="mark">▲</span> הקוסם</p>
+                <h2 class="section-title">אודות אריאל נוי</h2>
             </div>
 
             <div class="about-grid">
                 <div class="about-image-wrap reg-corner" data-reveal>
-                    <img src="7.png" alt="Ariel Noy – Magician &amp; Mentalist" class="about-photo">
+                    <img src="7.png" alt="אריאל נוי – קוסם ומנטליסט" class="about-photo">
                     <span class="spec-tag">B.Sc ELECTRICAL ENG. — BAR ILAN UNIV.</span>
                 </div>
 
                 <div class="about-content" data-reveal>
                     <div class="about-tabs" role="tablist">
-                        <button class="tab-btn active" data-tab="ariel" role="tab" aria-selected="true">About Ariel</button>
-                        <button class="tab-btn"        data-tab="show"  role="tab" aria-selected="false">About The Show</button>
+                        <button class="tab-btn active" data-tab="ariel" role="tab" aria-selected="true">אודות אריאל</button>
+                        <button class="tab-btn"        data-tab="show"  role="tab" aria-selected="false">אודות המופע</button>
                     </div>
 
                     <div class="tab-panel active" id="tab-ariel" role="tabpanel">
-                        <p>Ariel Noy graduated with honours with a bachelor's degree in electrical engineering from Bar Ilan University. He has been a magician and mentalist for over a decade, performing hundreds of shows and developing his own signature style.</p>
-                        <p>He created his magic using a combination of tools from the world of magic, psychology, and engineering. The effects are full of surprises, audience interaction, laughter, and amazement.</p>
+                        <p>אריאל נוי סיים בהצטיינות תואר ראשון בהנדסת חשמל מאוניברסיטת בר אילן. הוא קוסם ומנטליסט מעל עשור, ופיתח סגנון משלו על בסיס ניסיון רב במופעים מכל הסוגים.</p>
+                        <p>הקסמים שלו נבנים משילוב של מכניקת הקסם, פסיכולוגיה והנדסה. התוצאה: מופע מלא הפתעות, שבו הקהל משתתף, צוחק ומתפעל יחד.</p>
                     </div>
                     <div class="tab-panel" id="tab-show" role="tabpanel">
-                        <p>The show is based on techniques from magic, psychology, and engineering—designed so that it constantly involves the audience. It is sophisticated, entertaining, and highly interactive.</p>
-                        <p>The show is modular and designed according to the client's requirements. The length, effects, and even individual tricks can be customized for your event.</p>
-                    </div>
-
-                    <div class="stats-row">
-                        <div class="stat-box">
-                            <span class="stat-number num">1000+</span>
-                            <span class="stat-label">Performances</span>
-                        </div>
-                        <div class="stat-box">
-                            <span class="stat-number num">12+</span>
-                            <span class="stat-label">Years Experience</span>
-                        </div>
-                        <div class="stat-box">
-                            <span class="stat-number num">300+</span>
-                            <span class="stat-label">Corporate Clients</span>
-                        </div>
+                        <p>המופע מבוסס על טכניקות מעולם הקסם, הפסיכולוגיה וההנדסה, ומתוכנן כך שהקהל מעורב לאורך כל הזמן.</p>
+                        <p>המופע מודולרי ונבנה לפי צרכי הלקוח: האורך, האפקטים והקסמים הבודדים מותאמים לאירוע שלכם.</p>
                     </div>
                 </div>
             </div>
@@ -507,27 +532,27 @@
     <section class="contact-section" id="contact">
         <div class="container">
             <div class="section-head section-head--center" data-reveal>
-                <p class="eyebrow" style="justify-content:center"><span class="mark">▲</span> Let's Talk</p>
-                <h2 class="section-title">Let's Create Magic Together</h2>
-                <p class="section-subtitle">Ready to make your event unforgettable? Get in touch today.</p>
+                <p class="eyebrow" style="justify-content:center"><span class="mark">▲</span> בואו נדבר</p>
+                <h2 class="section-title">בואו ניצור קסם יחד</h2>
+                <p class="section-subtitle">ספרו לי על התאריך וסוג האירוע. אחזור אליכם תוך 24 שעות, או שלחו הודעה בוואטסאפ לתשובה מהירה יותר.</p>
             </div>
 
             <div class="contact-grid">
                 <div class="contact-info" data-reveal>
-                    <h3 class="contact-info-heading">Contact Information</h3>
+                    <h3 class="contact-info-heading">פרטי קשר</h3>
 
                     <div class="contact-item">
                         <span class="contact-item-icon"><i class="fas fa-phone"></i></span>
                         <div>
-                            <strong>Phone</strong>
-                            <a href="tel:+972527590190">+972-52-759-0190</a>
+                            <strong>טלפון</strong>
+                            <a href="tel:+972527590190">‎+972-52-759-0190</a>
                         </div>
                     </div>
 
                     <div class="contact-item">
                         <span class="contact-item-icon"><i class="fas fa-envelope"></i></span>
                         <div>
-                            <strong>Email</strong>
+                            <strong>אימייל</strong>
                             <a href="mailto:ariel@arielnoy.com">ariel@arielnoy.com</a>
                         </div>
                     </div>
@@ -535,17 +560,17 @@
                     <div class="contact-item">
                         <span class="contact-item-icon"><i class="fas fa-map-marker-alt"></i></span>
                         <div>
-                            <strong>Location</strong>
-                            <span>Israel (available worldwide)</span>
+                            <strong>מיקום</strong>
+                            <span>ישראל (זמין ברחבי העולם)</span>
                         </div>
                     </div>
 
-                    <a href="https://api.whatsapp.com/send?phone=972527590190" target="_blank" rel="noopener" class="btn btn--whatsapp btn--block">
-                        <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                    <a href="https://api.whatsapp.com/send?phone=972527590190" target="_blank" rel="noopener" class="btn btn--whatsapp btn--block" data-wa-message="היי אריאל, אשמח לבדוק זמינות ולקבל פרטים לגבי מופע לאירוע..." data-cta="contact-whatsapp">
+                        <i class="fab fa-whatsapp"></i> צ׳אט בוואטסאפ
                     </a>
 
                     <div class="contact-social">
-                        <p class="contact-social-label">Follow Me</p>
+                        <p class="contact-social-label">עקבו אחריי</p>
                         <div class="social-row">
                             <a href="https://www.facebook.com/ariel.noy.5"       target="_blank" rel="noopener" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
                             <a href="https://www.instagram.com/arielnoymagic/"    target="_blank" rel="noopener" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
@@ -555,48 +580,68 @@
                     </div>
                 </div>
 
-                <form class="contact-form" id="contactForm" method="POST" action="https://formspree.io/f/xkoqwpee" novalidate data-reveal>
-                    <h3 class="contact-form-heading">Send a Message</h3>
+                <form class="contact-form" id="contactForm" method="POST" action="https://diwkgshzirfttqemhwjc.supabase.co/functions/v1/submit-lead" data-intake="supabase" data-reveal>
+                        <input type="hidden" name="language" value="he">
+                        <input type="hidden" name="submissionId" value="">
+                    <h3 class="contact-form-heading">בדקו זמינות לתאריך שלכם</h3>
 
                     <div class="form-row">
                         <div class="form-group">
-                            <label for="fullName">Full Name <abbr title="required">*</abbr></label>
-                            <input type="text" id="fullName" name="fullName" placeholder="Your full name" required autocomplete="name">
+                            <label for="fullName">שם מלא <abbr title="שדה חובה">*</abbr></label>
+                            <input type="text" id="fullName" name="fullName" maxlength="250" placeholder="השם המלא שלך" required autocomplete="name">
                         </div>
                         <div class="form-group">
-                            <label for="eventType">Event Type <abbr title="required">*</abbr></label>
+                            <label for="eventType">סוג האירוע <abbr title="שדה חובה">*</abbr></label>
                             <select id="eventType" name="eventType" required>
-                                <option value="">Select event type</option>
-                                <option value="corporate">Corporate Event</option>
-                                <option value="wedding">Wedding</option>
-                                <option value="private">Private Party</option>
-                                <option value="bar-mitzvah">Bar/Bat Mitzvah</option>
-                                <option value="birthday">Birthday</option>
-                                <option value="other">Other</option>
+                                <option value="">בחרו סוג אירוע</option>
+                                <option value="private">מופע סלון / אירוע פרטי</option>
+                                <option value="corporate">אירוע חברה</option>
+                                <option value="bar-mitzvah">בר/בת מצווה</option>
+                                <option value="wedding">חתונה</option>
+                                <option value="birthday">יום הולדת</option>
+                                <option value="other">אחר</option>
                             </select>
                         </div>
                     </div>
 
                     <div class="form-row">
                         <div class="form-group">
-                            <label for="email">Email <abbr title="required">*</abbr></label>
-                            <input type="email" id="email" name="email" placeholder="your@email.com" required autocomplete="email">
+                            <label for="email">אימייל <abbr title="שדה חובה">*</abbr></label>
+                            <input type="email" id="email" name="email" maxlength="320" placeholder="your@email.com" required autocomplete="email">
                         </div>
                         <div class="form-group">
-                            <label for="phone">Phone <abbr title="required">*</abbr></label>
-                            <input type="tel" id="phone" name="phone" placeholder="+972-50-123-4567" required autocomplete="tel">
+                            <label for="phone">טלפון <abbr title="שדה חובה">*</abbr></label>
+                            <input type="tel" id="phone" name="phone" maxlength="80" placeholder="‎050-123-4567" required autocomplete="tel">
                         </div>
                     </div>
 
+                    <div class="form-row"><div class="form-group"><label for="eventDate">תאריך האירוע (לא חובה)</label><input type="date" id="eventDate" name="eventDate"></div><div class="form-group"><label for="eventLocation">עיר / מקום האירוע (לא חובה)</label><input type="text" id="eventLocation" name="eventLocation" maxlength="250"></div></div>
+                    <div class="form-group"><label for="guestCount">מספר אורחים (לא חובה)</label><input type="number" id="guestCount" name="guestCount" min="1" max="100000" step="1"></div>
                     <div class="form-group form-group--full">
-                        <label for="message">Tell me about your event <abbr title="required">*</abbr></label>
-                        <textarea id="message" name="message" rows="6" placeholder="Date, location, number of guests, and any special requests…" required></textarea>
+                        <label for="message">ספרו לי על האירוע (לא חובה)</label>
+                        <textarea id="message" name="message" maxlength="5000" rows="6" placeholder="פרטים נוספים או בקשות מיוחדות שתרצו לשתף…"></textarea>
                     </div>
 
-                    <button type="submit" class="btn btn--gold btn--submit">
-                        <i class="fas fa-paper-plane"></i> Send Message
+                    <div class="cf-turnstile" data-sitekey="0x4AAAAAAFNABQQiM51BgqJB" data-action="lead" data-size="flexible" data-language="he" style="margin-block:16px;max-width:100%;"></div>
+                    <noscript><p>יש להפעיל JavaScript. אפשר לפנות בטלפון, באימייל או בוואטסאפ.</p></noscript>
+                    <p class="form-reassure"><i class="fas fa-clock" aria-hidden="true"></i> תשובה תוך 24 שעות. שליחת הטופס אינה מחייבת אתכם בהזמנה.</p>
+                    <button type="submit" class="btn btn--gold btn--submit" disabled>
+                        <i class="fas fa-paper-plane"></i> שלח הודעה
                     </button>
                 </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FINAL CTA ===================== -->
+    <section class="final-cta" aria-labelledby="finalCtaTitle">
+        <div class="container final-cta__inner">
+            <p class="eyebrow" style="justify-content:center"><span class="mark">▲</span> האירוע שלכם</p>
+            <h2 class="section-title" id="finalCtaTitle">תנו לאורחים שלכם רגע שיספרו עליו שנים.</h2>
+            <p class="section-subtitle">ספרו לי את התאריך וסוג האירוע. אחזור עם הצעה שמותאמת לחלל שלכם.</p>
+            <div class="final-cta__actions">
+                <a href="#contact" class="btn btn--gold" data-cta="final-book">בדקו זמינות לתאריך שלי</a>
+                <a href="https://api.whatsapp.com/send?phone=972527590190" target="_blank" rel="noopener" class="btn btn--whatsapp" data-wa-message="היי אריאל, אשמח לבדוק זמינות ולקבל פרטים לגבי מופע לאירוע..." data-cta="final-whatsapp"><i class="fab fa-whatsapp"></i> צ׳אט בוואטסאפ</a>
             </div>
         </div>
     </section>
@@ -607,22 +652,31 @@
             <div class="footer-brand">
                 <img src="logo-mark.png" alt="" class="footer-brand__mark">
                 <span class="footer-brand__word">
-                    <span class="footer-brand__name">Ariel Noy</span>
-                    <span class="footer-brand__tag">Magician &amp; Mentalist</span>
+                    <span class="footer-brand__name">אריאל נוי</span>
+                    <span class="footer-brand__tag">קוסם ומנטליסט</span>
                 </span>
             </div>
-            <p class="footer-tagline">B.Sc Electrical Engineering — Est. precision, applied to wonder.</p>
+            <p class="footer-tagline">קסם בלי אגו. דיוק שמאחורי הקסם.</p>
             <div class="footer-social">
                 <a href="https://www.facebook.com/ariel.noy.5"       target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
                 <a href="https://www.instagram.com/arielnoymagic/"    target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                 <a href="https://www.tiktok.com/@arielnoymagic"       target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
                 <a href="https://www.youtube.com/@1arielnoy/featured" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-                <a href="https://api.whatsapp.com/send?phone=972527590190" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://api.whatsapp.com/send?phone=972527590190" target="_blank" rel="noopener" aria-label="WhatsApp" data-wa-message="היי אריאל, אשמח לבדוק זמינות ולקבל פרטים לגבי מופע לאירוע..."><i class="fab fa-whatsapp"></i></a>
             </div>
-            <p class="footer-copy">&copy; 2026 Ariel Noy. All rights reserved.</p>
+            <p class="footer-copy">&copy; 2026 אריאל נוי. כל הזכויות שמורות.</p>
         </div>
     </footer>
 
-    <script src="common.js"></script>
+    <!-- Sticky mobile action bar: one-tap call / WhatsApp / booking -->
+    <div class="mobile-cta" aria-label="יצירת קשר מהירה">
+        <a href="tel:+972527590190" class="mobile-cta__btn mobile-cta__btn--call" data-cta="mobile-call"><i class="fas fa-phone"></i> התקשרו</a>
+        <a href="https://api.whatsapp.com/send?phone=972527590190" target="_blank" rel="noopener" class="mobile-cta__btn mobile-cta__btn--wa" data-wa-message="היי אריאל, אשמח לבדוק זמינות ולקבל פרטים לגבי מופע לאירוע..." data-cta="mobile-whatsapp"><i class="fab fa-whatsapp"></i> וואטסאפ</a>
+        <a href="#contact" class="mobile-cta__btn mobile-cta__btn--book" data-cta="mobile-book">בדקו את התאריך</a>
+    </div>
+
+    <script src="common.js?v=crm-20261004"></script>
+    <script src="conversion.js"></script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </body>
 </html>

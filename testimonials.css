@@ -1,0 +1,165 @@
+/* ============================================================
+   testimonials.css | "What Clients Say" redesign
+   Loaded last. Keeps every class and ID that common.js's carousel
+   depends on (.testimonials-track, .testimonial-card, #prevBtn,
+   #nextBtn, #carouselIndicators); only the presentation changes.
+   ============================================================ */
+
+/* ---- Section stage: a soft two-tone glow so the cards read as objects ---- */
+.testimonials-section {
+    background:
+        radial-gradient(ellipse 55% 45% at 18% 0%, rgba(62, 110, 150, 0.20), transparent 70%),
+        radial-gradient(ellipse 45% 40% at 90% 100%, rgba(192, 138, 62, 0.12), transparent 70%),
+        var(--stage-raised);
+    border-block: 1px solid var(--line);
+    overflow: hidden;
+}
+
+.testimonials-section .section-title {
+    background: linear-gradient(180deg, var(--ink) 40%, var(--gold-soft) 140%);
+    -webkit-background-clip: text;
+            background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ---- Each testimonial is a real card: surface, edge, depth ---- */
+.testimonial-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 36px 32px 30px;
+    background: linear-gradient(165deg, #1A2332 0%, var(--stage-card) 45%, var(--stage-raised) 100%);
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    box-shadow: 0 28px 60px -20px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    overflow: hidden;
+    transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease), border-color 0.45s var(--ease);
+}
+
+/* gold top edge */
+.testimonial-card::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 0;
+    height: 3px;
+    background: var(--grad-gold);
+}
+
+/* big quote glyph, copper, a little larger and more present */
+.testimonial-quote {
+    display: block;
+    font-size: 2.1rem;
+    color: var(--gold);
+    opacity: 0.95;
+    margin-block-end: 14px;
+}
+
+/* event tag: makes each quote tied to a real kind of event */
+.testimonial-tag {
+    align-self: flex-start;
+    margin-block-end: 18px;
+    padding: 6px 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    background: rgba(192, 138, 62, 0.10);
+    border: 1px solid rgba(192, 138, 62, 0.40);
+    border-radius: 999px;
+}
+
+.testimonial-card > p {
+    flex: 1;
+    max-width: none;
+    font-size: 1.02rem;
+    line-height: 1.75;
+    color: var(--ink);
+}
+
+/* author block */
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-block-start: 26px;
+    padding-block-start: 22px;
+    border-top: 1px solid var(--line);
+}
+
+.testimonial-avatar {
+    flex: none;
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--grad-gold);
+    color: var(--stage);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.92rem;
+    letter-spacing: 0.02em;
+    box-shadow: 0 8px 20px var(--gold-glow);
+}
+
+.testimonial-who {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.testimonial-who strong {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.testimonial-who span {
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+    line-height: 1.4;
+}
+
+/* ---- Desktop: cards lift and the copper edge brightens on hover ---- */
+@media (min-width: 1101px) {
+    .testimonial-card:hover {
+        transform: translateY(-6px);
+        border-color: var(--gold-deep);
+        box-shadow: 0 36px 70px -24px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(192, 138, 62, 0.15);
+    }
+}
+
+/* ---- Carousel controls: visible against the glow ---- */
+.testimonials-section .carousel-btn {
+    background: rgba(22, 29, 40, 0.9);
+    border: 1px solid var(--line-strong);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.testimonials-section .carousel-indicators {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-block-start: 34px;
+}
+
+.testimonials-section .carousel-indicators button,
+.testimonials-section .carousel-indicators > * {
+    width: 28px;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--line-strong);
+    border: 0;
+    transition: width 0.35s var(--ease), background 0.35s var(--ease);
+}
+
+.testimonials-section .carousel-indicators .active,
+.testimonials-section .carousel-indicators [aria-current="true"] {
+    width: 46px;
+    background: var(--grad-gold);
+}

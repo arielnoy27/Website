@@ -1,0 +1,192 @@
+/* ============================================================
+   conversion.css | additions for the booking-conversion pass
+   Loaded after base.css and desktop.css / mobile.css.
+   Uses the existing design tokens from base.css.
+   ============================================================ */
+
+/* ---------- Hero supporting copy ---------- */
+.hero-subline {
+    margin-top: 14px;
+    max-width: 560px;
+    color: var(--ink-muted);
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+.hero-trust {
+    margin-top: 22px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-faint);
+}
+
+/* ---------- How booking works ---------- */
+.booking-section {
+    padding: 96px 0 72px;
+    border-top: 1px solid var(--line);
+}
+
+.booking-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+    counter-reset: none;
+}
+
+.booking-step {
+    position: relative;
+    padding: 28px 26px 30px;
+    background: var(--stage-card);
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+}
+
+.booking-step__num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin-bottom: 18px;
+    border-radius: 50%;
+    background: var(--grad-gold);
+    color: var(--stage);
+    font-family: var(--font-display);
+    font-weight: 700;
+}
+
+.booking-step__title {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 10px;
+}
+
+.booking-step__body {
+    color: var(--ink-muted);
+    line-height: 1.6;
+}
+
+/* Cancellation callout: a centred card, not a loose paragraph.
+   (base.css caps <p> at 62ch and left-aligns, so this is an <aside>.) */
+.booking-note {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    max-width: 680px;
+    margin: 48px auto 0;
+    padding: 26px 30px;
+    text-align: center;
+    background: var(--stage-card);
+    border: 1px solid var(--line-strong);
+    border-top: 2px solid var(--gold);
+    border-radius: 6px;
+}
+
+.booking-note__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    max-width: none;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+.booking-note__tiers {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 0.97rem;
+}
+
+.booking-note__tiers strong {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.booking-note__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--gold-soft);
+    font-weight: 600;
+    font-size: 0.92rem;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.booking-note__link:hover {
+    color: var(--ink);
+}
+
+@media (max-width: 900px) {
+    .booking-steps {
+        grid-template-columns: 1fr;
+    }
+    .booking-section {
+        padding: 72px 0;
+    }
+}
+
+/* ---------- Sticky mobile action bar (phones and tablets) ---------- */
+.mobile-cta {
+    display: none;
+}
+
+@media (max-width: 1100px) {
+    .mobile-cta {
+        position: fixed;
+        inset-inline: 0;
+        inset-block-end: 0;
+        z-index: 900;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1.4fr;
+        gap: 8px;
+        padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+        background: rgba(10, 14, 20, 0.94);
+        backdrop-filter: blur(10px);
+        border-top: 1px solid var(--line-strong);
+    }
+
+    .mobile-cta__btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 48px;
+        border-radius: 6px;
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: 0.95rem;
+        text-align: center;
+    }
+
+    .mobile-cta__btn--call {
+        border: 1px solid var(--line-strong);
+        color: var(--ink);
+    }
+
+    .mobile-cta__btn--wa {
+        background: var(--grad-whatsapp);
+        color: #fff;
+    }
+
+    .mobile-cta__btn--book {
+        background: var(--grad-gold);
+        color: var(--stage);
+    }
+
+    /* keep the last section from hiding behind the bar */
+    body {
+        padding-bottom: 78px;
+    }
+}
